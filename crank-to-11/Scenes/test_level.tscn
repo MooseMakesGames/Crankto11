@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://u44o5m5m06bj"]
+
+[ext_resource type="PackedScene" uid="uid://gvafkcfs2asl" path="res://Scenes/player.tscn" id="1_iti4p"]
+[ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="2_dtjkg"]
+[ext_resource type="PackedScene" uid="uid://mcaco28fjj02" path="res://Scenes/slide_g.tscn" id="3_eglq2"]
+[ext_resource type="PackedScene" uid="uid://x8ck577f38m" path="res://Scenes/explodable.tscn" id="4_rsyfn"]
+[ext_resource type="PackedScene" uid="uid://bo6g3qsynw57d" path="res://Scenes/death_zone.tscn" id="5_7w7ni"]
+[ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="6_btda1"]
+
+[node name="Test Level" type="Node2D" unique_id=1486690679]
+
+[node name="BombDispenser" parent="." unique_id=387571450 instance=ExtResource("6_btda1")]
+position = Vector2(150, 206)
+
+[node name="Player" parent="." unique_id=1413816207 instance=ExtResource("1_iti4p")]
+position = Vector2(59, 222)
+
+[node name="Explodable" parent="." unique_id=1166416238 instance=ExtResource("4_rsyfn")]
+position = Vector2(443.00003, 144.00002)
+scale = Vector2(2.9599998, 6.080002)
+
+[node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("2_dtjkg")]
+position = Vector2(131, 318.00003)
+scale = Vector2(9.411, 5)
+
+[node name="SlideG" parent="." unique_id=252290575 instance=ExtResource("3_eglq2")]
+position = Vector2(313, 398)
+scale = Vector2(2, 10)
+XChange = 0.0
+YChange = -200.0
+DetectZoneXScale = 0.5
+timeS = 0.2
+exploadable = true
+
+[node name="RegularG2" parent="." unique_id=496146811 instance=ExtResource("2_dtjkg")]
+position = Vector2(473, 318)
+scale = Vector2(8, 5)
+
+[node name="RegularG3" parent="." unique_id=1052240479 instance=ExtResource("2_dtjkg")]
+position = Vector2(285.99997, 2)
+scale = Vector2(19.085192, 2.847835)
+
+[node name="DeathZone" parent="." unique_id=1282278703 instance=ExtResource("5_7w7ni")]
+position = Vector2(311, 61)

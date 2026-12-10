@@ -1,0 +1,78 @@
+extends CharacterBody2D
+
+@onready var flipper: Node2D = $Flipper
+@onready var anim: AnimatedSprite2D = $Flipper/AnimatedSprite2D
+@onready var bomb: AnimatedSprite2D = $Flipper/Bomb
+@onready var throw_p: Node2D = $Flipper/ThrowP
+
+
+const bomb_scene:Resource = preload("res://Scenes/bomb.tscn")
+const blood_scene:Resource = preload("res://Scenes/bloodeffect.tscn")
+const SPEED = 150.0
+const JUMP_VELOCITY = -300.0
+
+var HasBomb:bool = true
+var Dead:bool = false
+
+func _physics_process(delta: float) -> void:
+	if HasBomb == true:
+		bomb.show()
+	else:
+		bomb.hide()
+	
+	if Dead == true:
+		hide()
+	else:
+		show()
+		movement(delta)
+	move_and_slide()
+
+func animation_manager(dir) -> void:
+	if is_on_floor():
+		if dir:
+			anim.play("Run")
+		else:
+			anim.play("Idle")
+	else:
+		if anim.animation != "Jump" and anim.animation != "Fall":
+			anim.play("Jump")
+	if dir < 0:
+		flipper.scale.x = -1
+	elif dir > 0:
+		flipper.scale.x = 1
+
+func movement(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if !HasBomb:
+			velocity.y = JUMP_VELOCITY
+		elif HasBomb:
+			throwBomb()
+			
+	animation_manager(direction)
+
+func throwBomb() ->void:
+	var bomb_instance:Node2D = bomb_scene.instantiate()
+	bomb_instance.global_position = throw_p.global_position
+	if flipper.scale.x == -1:
+		bomb_instance.dir = -1
+	get_parent().add_child(bomb_instance)
+	HasBomb = false
+
+func die() -> void:
+	var blood_instance:Node2D = blood_scene.instantiate()
+	blood_instance.global_position = global_position
+	get_parent().add_child(blood_instance)
+	Dead = true
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if anim.animation == "Jump":
+		anim.play("Fall")

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bo6g3qsynw57d"]
+
+[ext_resource type="Script" uid="uid://dcjsonhq4tvmu" path="res://Scenes/death_zone.gd" id="1_nkxfi"]
+[ext_resource type="Texture2D" uid="uid://dt7q0mw0io4ur" path="res://Assets/arrow.png" id="1_q5dnr"]
+[ext_resource type="Script" uid="uid://be27ubcxnrxi7" path="res://Scenes/arrow.gd" id="2_nkxfi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
+
+[node name="DeathZone" type="Area2D" unique_id=1282278703]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_nkxfi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235379591]
+shape = SubResource("RectangleShape2D_nf0kp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1608856623]
+position = Vector2(2.3841858e-07, -2.3841858e-07)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("1_q5dnr")
+script = ExtResource("2_nkxfi")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

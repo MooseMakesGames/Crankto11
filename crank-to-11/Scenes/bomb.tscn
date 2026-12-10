@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://q57xpswm4toi"]
+
+[ext_resource type="Script" uid="uid://lpa6ochnc0iw" path="res://Scenes/bomb.gd" id="1_2fiif"]
+[ext_resource type="Texture2D" uid="uid://drtip1vrmwwwt" path="res://Assets/bomb1.png" id="1_kdyat"]
+[ext_resource type="Texture2D" uid="uid://boty4bavvacaq" path="res://Assets/bomb2.png" id="2_2fiif"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60xmw"]
+atlas = ExtResource("1_kdyat")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8kb1"]
+atlas = ExtResource("2_2fiif")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf0kp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60xmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8kb1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nf0kp"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8eom"]
+radius = 20.0
+
+[node name="Bomb" type="RigidBody2D" unique_id=1461462908]
+collision_layer = 3
+script = ExtResource("1_2fiif")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1147632893]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nf0kp")
+autoplay = "default"
+frame_progress = 0.8256371
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125967623]
+shape = SubResource("CircleShape2D_nf0kp")
+
+[node name="Detector" type="Area2D" parent="." unique_id=176657652]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=1769219423]
+shape = SubResource("CircleShape2D_u8eom")
+
+[connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]

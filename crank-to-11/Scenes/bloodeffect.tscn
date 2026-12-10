@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://co1h4i3u4rlpb"]
+
+[ext_resource type="Texture2D" uid="uid://lstmsyetjvf0" path="res://Assets/Dead4.png" id="1_4sgqh"]
+[ext_resource type="Script" uid="uid://bw4qurgow4wca" path="res://Scenes/bloodeffect.gd" id="2_1yi14"]
+[ext_resource type="Texture2D" uid="uid://6g5ij1cp8jah" path="res://Assets/Dead1.png" id="2_fd6ac"]
+[ext_resource type="Texture2D" uid="uid://cqej23ktnq2vc" path="res://Assets/Dead3.png" id="3_1yi14"]
+
+[sub_resource type="Gradient" id="Gradient_4sgqh"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Bloodeffect" type="CPUParticles2D" unique_id=1033153051]
+texture_filter = 1
+emitting = false
+amount = 40
+texture = ExtResource("1_4sgqh")
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.47
+emission_shape = 3
+emission_rect_extents = Vector2(40, 5)
+direction = Vector2(0, -1)
+initial_velocity_min = 64.05
+initial_velocity_max = 379.84
+scale_amount_min = 0.2
+scale_amount_max = 0.5
+color_ramp = SubResource("Gradient_4sgqh")
+script = ExtResource("2_1yi14")
+
+[node name="Head" type="CPUParticles2D" parent="." unique_id=1193082048]
+emitting = false
+amount = 1
+texture = ExtResource("2_fd6ac")
+lifetime = 3.0
+one_shot = true
+direction = Vector2(0, -1)
+spread = 30.0
+initial_velocity_min = 244.8
+initial_velocity_max = 435.59
+
+[node name="Legs" type="CPUParticles2D" parent="." unique_id=2106870155]
+emitting = false
+amount = 2
+texture = ExtResource("3_1yi14")
+lifetime = 3.0
+one_shot = true
+direction = Vector2(0, -1)
+initial_velocity_min = 210.53
+initial_velocity_max = 361.84
+
+[connection signal="finished" from="." to="." method="_on_finished"]

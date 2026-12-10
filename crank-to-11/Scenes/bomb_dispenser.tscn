@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bxeamfafgaun4"]
+
+[ext_resource type="Texture2D" uid="uid://dv66w1llnlb1j" path="res://Assets/Bombdispenser-Sheet.png" id="1_xeehl"]
+[ext_resource type="Script" uid="uid://b250qwqhl6te" path="res://Scenes/bomb_dispenser.gd" id="2_g0n8b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0n8b"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wj7n"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67ufm"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4nke"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un416"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_525tx"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wne4d"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhgw1"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7nro"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e27p0"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kt0n6"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q35q4"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wci3u"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w243f"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcfog"]
+atlas = ExtResource("1_xeehl")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf0kp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0n8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wj7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67ufm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4nke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_un416")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_525tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wne4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nhgw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7nro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e27p0")
+}],
+"loop": 0,
+"name": &"dispense",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kt0n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q35q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wci3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w243f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcfog")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
+size = Vector2(42, 56)
+
+[node name="BombDispenser" type="AnimatedSprite2D" unique_id=387571450]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nf0kp")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.23846082
+script = ExtResource("2_g0n8b")
+
+[node name="Detector" type="Area2D" parent="." unique_id=601707539]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=450844922]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_nf0kp")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
+[connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
