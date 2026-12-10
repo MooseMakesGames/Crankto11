@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://uehyxg106cx0"]
+
+[ext_resource type="Texture2D" uid="uid://c1gn0ft72lvq1" path="res://Assets/respawnpoint.png" id="1_nnvpn"]
+[ext_resource type="Script" uid="uid://dk8ow6wjrymvc" path="res://Scenes/respawn_point.gd" id="2_3eby5"]
+[ext_resource type="Texture2D" uid="uid://bku1lp5hv486t" path="res://Assets/GlowEffect.png" id="2_iwllv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3eby5"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jbr2"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0584"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3bop"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvonp"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td56k"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cfy5"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dfi0"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68o5o"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yt7v"]
+atlas = ExtResource("1_nnvpn")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf0kp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3eby5")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jbr2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0584")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3bop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvonp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td56k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cfy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dfi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68o5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5yt7v")
+}],
+"loop": 0,
+"name": &"Respawn",
+"speed": 20.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_u8eom"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
+size = Vector2(32, 48)
+
+[sub_resource type="Gradient" id="Gradient_iwllv"]
+colors = PackedColorArray(0, 0, 0, 1, 0.4997688, 0.7445015, 0.7351165, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf0kp"]
+gradient = SubResource("Gradient_iwllv")
+fill_to = Vector2(0, 1)
+
+[node name="RespawnPoint" type="AnimatedSprite2D" unique_id=2131689707]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nf0kp")
+animation = &"Respawn"
+autoplay = "Idle"
+frame = 8
+frame_progress = 1.0
+script = ExtResource("2_3eby5")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1627240792]
+position = Vector2(0, 28)
+texture = ExtResource("2_iwllv")
+emission_shape = 3
+emission_rect_extents = Vector2(16, 1)
+gravity = Vector2(0, -100)
+scale_amount_min = 0.1
+scale_amount_max = 0.8
+color_ramp = SubResource("Gradient_u8eom")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1103955679]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2105247161]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_nf0kp")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=57643897]
+position = Vector2(4.7683716e-07, 7.500002)
+scale = Vector2(0.5, 0.76562506)
+color = Color(1, 1, 1, 0.23137255)
+texture = SubResource("GradientTexture2D_nf0kp")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

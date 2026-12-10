@@ -8,23 +8,27 @@ extends CharacterBody2D
 
 const bomb_scene:Resource = preload("res://Scenes/bomb.tscn")
 const blood_scene:Resource = preload("res://Scenes/bloodeffect.tscn")
-const SPEED = 150.0
+const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 
-var HasBomb:bool = true
+@export var HasBomb:bool = true
 var Dead:bool = false
+var RespawnP:Vector2
 
 func _physics_process(delta: float) -> void:
 	if HasBomb == true:
 		bomb.show()
 	else:
 		bomb.hide()
-	
+		
 	if Dead == true:
 		hide()
 	else:
 		show()
 		movement(delta)
+		
+	if Dead == true and Input.is_action_just_pressed("ui_accept"):
+		respawn()
 	move_and_slide()
 
 func animation_manager(dir) -> void:
@@ -40,6 +44,10 @@ func animation_manager(dir) -> void:
 		flipper.scale.x = -1
 	elif dir > 0:
 		flipper.scale.x = 1
+	
+	if anim.animation == "Run":
+		if anim.frame == 2:
+			pass
 
 func movement(delta: float) -> void:
 	if not is_on_floor():
@@ -59,13 +67,16 @@ func movement(delta: float) -> void:
 			
 	animation_manager(direction)
 
-func throwBomb() ->void:
+func throwBomb() -> void:
 	var bomb_instance:Node2D = bomb_scene.instantiate()
 	bomb_instance.global_position = throw_p.global_position
 	if flipper.scale.x == -1:
 		bomb_instance.dir = -1
 	get_parent().add_child(bomb_instance)
 	HasBomb = false
+
+func respawn() -> void:
+	global_position = RespawnP
 
 func die() -> void:
 	var blood_instance:Node2D = blood_scene.instantiate()

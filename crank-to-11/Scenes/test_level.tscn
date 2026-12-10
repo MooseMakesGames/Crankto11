@@ -1,13 +1,20 @@
 [gd_scene format=3 uid="uid://u44o5m5m06bj"]
 
 [ext_resource type="PackedScene" uid="uid://gvafkcfs2asl" path="res://Scenes/player.tscn" id="1_iti4p"]
+[ext_resource type="Texture2D" uid="uid://dbnl61tujyeck" path="res://Assets/bg2.png" id="1_xq3o0"]
 [ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="2_dtjkg"]
 [ext_resource type="PackedScene" uid="uid://mcaco28fjj02" path="res://Scenes/slide_g.tscn" id="3_eglq2"]
 [ext_resource type="PackedScene" uid="uid://x8ck577f38m" path="res://Scenes/explodable.tscn" id="4_rsyfn"]
 [ext_resource type="PackedScene" uid="uid://bo6g3qsynw57d" path="res://Scenes/death_zone.tscn" id="5_7w7ni"]
 [ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="6_btda1"]
+[ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="8_2yvf5"]
 
 [node name="Test Level" type="Node2D" unique_id=1486690679]
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=1106650844]
+texture_filter = 1
+position = Vector2(288, 175)
+texture = ExtResource("1_xq3o0")
 
 [node name="BombDispenser" parent="." unique_id=387571450 instance=ExtResource("6_btda1")]
 position = Vector2(150, 206)
@@ -42,3 +49,13 @@ scale = Vector2(19.085192, 2.847835)
 
 [node name="DeathZone" parent="." unique_id=1282278703 instance=ExtResource("5_7w7ni")]
 position = Vector2(311, 61)
+
+[node name="DeathZone2" parent="." unique_id=1754521828 instance=ExtResource("5_7w7ni")]
+position = Vector2(308, 420)
+scale = Vector2(27.08, 1)
+
+[node name="RespawnPoint" parent="." unique_id=2131689707 instance=ExtResource("8_2yvf5")]
+position = Vector2(212, 206)
+
+[node name="RespawnPoint2" parent="." unique_id=72628305 instance=ExtResource("8_2yvf5")]
+position = Vector2(379, 206)
