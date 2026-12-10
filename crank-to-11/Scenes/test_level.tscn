@@ -19,11 +19,14 @@ texture = ExtResource("1_xq3o0")
 [node name="BombDispenser" parent="." unique_id=387571450 instance=ExtResource("6_btda1")]
 position = Vector2(150, 206)
 
+[node name="BombDispenser2" parent="." unique_id=1477536336 instance=ExtResource("6_btda1")]
+position = Vector2(452, 207)
+
 [node name="Player" parent="." unique_id=1413816207 instance=ExtResource("1_iti4p")]
 position = Vector2(59, 222)
 
 [node name="Explodable" parent="." unique_id=1166416238 instance=ExtResource("4_rsyfn")]
-position = Vector2(443.00003, 144.00002)
+position = Vector2(614, 143)
 scale = Vector2(2.9599998, 6.080002)
 
 [node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("2_dtjkg")]
@@ -55,7 +58,8 @@ position = Vector2(308, 420)
 scale = Vector2(27.08, 1)
 
 [node name="RespawnPoint" parent="." unique_id=2131689707 instance=ExtResource("8_2yvf5")]
-position = Vector2(212, 206)
+position = Vector2(229, 206)
 
 [node name="RespawnPoint2" parent="." unique_id=72628305 instance=ExtResource("8_2yvf5")]
 position = Vector2(379, 206)
+HardRespawn = false

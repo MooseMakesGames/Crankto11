@@ -1,19 +1,25 @@
 extends AnimatedSprite2D
 
 @onready var point_light_2d: PointLight2D = $PointLight2D
-var opacity:float = 0.24
+@export var HardRespawn:bool = true
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
-func _ready() -> void:
-	pass 
+var opacity:float = 0.24
 
 
 func _process(delta: float) -> void:
-	point_light_2d.color = Color(1,1,1,opacity)
+	if HardRespawn == true:
+		point_light_2d.color = Color(0,1,1,opacity)
+		cpu_particles_2d.color = Color(0,1,1)
+	elif HardRespawn == false:
+		point_light_2d.color = Color(1,1,0,opacity)
+		cpu_particles_2d.color = Color(1,1,0)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.Dead == false:
-		body.RespawnP = global_position
+	if PlayerDatatPersist.Dead == false:
+		PlayerDatatPersist.LastCheckpoint = global_position
+		PlayerDatatPersist.HardReset = HardRespawn
 		var tween = create_tween()
 		tween.tween_property(self, "opacity", 1, 0.1)
 		await tween.finished
@@ -22,4 +28,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	else:
 		play("Respawn")
 		await animation_finished
-		body.Dead = false
+		PlayerDatatPersist.Dead = false

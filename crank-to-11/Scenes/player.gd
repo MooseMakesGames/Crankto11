@@ -12,8 +12,12 @@ const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 
 @export var HasBomb:bool = true
-var Dead:bool = false
-var RespawnP:Vector2
+
+func _ready() -> void:
+	hide()
+	if PlayerDatatPersist.Dead == true:
+		global_position = PlayerDatatPersist.LastCheckpoint
+
 
 func _physics_process(delta: float) -> void:
 	if HasBomb == true:
@@ -21,14 +25,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		bomb.hide()
 		
-	if Dead == true:
+	if PlayerDatatPersist.Dead == true:
 		hide()
-	else:
+	elif PlayerDatatPersist.Dead == false:
 		show()
 		movement(delta)
 		
-	if Dead == true and Input.is_action_just_pressed("ui_accept"):
-		respawn()
+	if PlayerDatatPersist.Dead == true and Input.is_action_just_pressed("ui_accept"):
+		if PlayerDatatPersist.HardReset == true:
+			respawn_hard()
+		elif PlayerDatatPersist.HardReset == false:
+			respawn_soft()
 	move_and_slide()
 
 func animation_manager(dir) -> void:
@@ -75,14 +82,18 @@ func throwBomb() -> void:
 	get_parent().add_child(bomb_instance)
 	HasBomb = false
 
-func respawn() -> void:
-	global_position = RespawnP
+func respawn_hard() -> void:
+	get_tree().reload_current_scene()
+
+func respawn_soft() -> void:
+	global_position = PlayerDatatPersist.LastCheckpoint
+
 
 func die() -> void:
 	var blood_instance:Node2D = blood_scene.instantiate()
 	blood_instance.global_position = global_position
 	get_parent().add_child(blood_instance)
-	Dead = true
+	PlayerDatatPersist.Dead = true
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if anim.animation == "Jump":

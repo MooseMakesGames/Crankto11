@@ -94,7 +94,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 size = Vector2(32, 48)
 
 [sub_resource type="Gradient" id="Gradient_iwllv"]
-colors = PackedColorArray(0, 0, 0, 1, 0.4997688, 0.7445015, 0.7351165, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.8089985, 0.80899817, 0.8089981, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_nf0kp"]
 gradient = SubResource("Gradient_iwllv")
@@ -117,6 +117,7 @@ emission_rect_extents = Vector2(16, 1)
 gravity = Vector2(0, -100)
 scale_amount_min = 0.1
 scale_amount_max = 0.8
+color = Color(0.19, 0.9324999, 1, 1)
 color_ramp = SubResource("Gradient_u8eom")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1103955679]
@@ -128,9 +129,8 @@ position = Vector2(0, 7)
 shape = SubResource("RectangleShape2D_nf0kp")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=57643897]
-position = Vector2(4.7683716e-07, 7.500002)
+position = Vector2(2.842171e-14, 7)
 scale = Vector2(0.5, 0.76562506)
-color = Color(1, 1, 1, 0.23137255)
 texture = SubResource("GradientTexture2D_nf0kp")
 
 [connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
