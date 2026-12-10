@@ -27,7 +27,7 @@ position = Vector2(59, 222)
 
 [node name="Explodable" parent="." unique_id=1166416238 instance=ExtResource("4_rsyfn")]
 position = Vector2(614, 143)
-scale = Vector2(2.9599998, 6.080002)
+scale = Vector2(4.5999985, 6.080002)
 
 [node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("2_dtjkg")]
 position = Vector2(131, 318.00003)
