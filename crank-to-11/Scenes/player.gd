@@ -20,23 +20,24 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if HasBomb == true:
-		bomb.show()
+	if is_inside_tree():
+		if HasBomb == true:
+			bomb.show()
+		else:
+			bomb.hide()
+		if PlayerDatatPersist.Dead == true:
+			hide()
+			if Input.is_action_just_pressed("ui_accept"):
+				if PlayerDatatPersist.HardReset == true:
+					respawn_hard()
+				elif PlayerDatatPersist.HardReset == false:
+					respawn_soft()
+		elif PlayerDatatPersist.Dead == false:
+			show()
+			movement(delta)
+			move_and_slide()
 	else:
-		bomb.hide()
-		
-	if PlayerDatatPersist.Dead == true:
-		hide()
-	elif PlayerDatatPersist.Dead == false:
-		show()
-		movement(delta)
-		
-	if PlayerDatatPersist.Dead == true and Input.is_action_just_pressed("ui_accept"):
-		if PlayerDatatPersist.HardReset == true:
-			respawn_hard()
-		elif PlayerDatatPersist.HardReset == false:
-			respawn_soft()
-	move_and_slide()
+		return
 
 func animation_manager(dir) -> void:
 	if is_on_floor():
@@ -83,6 +84,7 @@ func throwBomb() -> void:
 	HasBomb = false
 
 func respawn_hard() -> void:
+	set_physics_process(false)
 	get_tree().reload_current_scene()
 
 func respawn_soft() -> void:
