@@ -6,6 +6,13 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
 
+[sub_resource type="Gradient" id="Gradient_3unix"]
+offsets = PackedFloat32Array(0, 0.51428574, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf0kp"]
+gradient = SubResource("Gradient_3unix")
+
 [node name="NextLevelZone" type="Area2D" unique_id=1079660823]
 collision_layer = 0
 collision_mask = 8
@@ -21,5 +28,11 @@ texture = ExtResource("1_3llb6")
 position = Vector2(-26, 0)
 collision_layer = 0
 collision_mask = 0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=335050670]
+position = Vector2(-37, 0)
+scale = Vector2(0.84375, 1)
+color = Color(1, 1, 1, 0.18431373)
+texture = SubResource("GradientTexture2D_nf0kp")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

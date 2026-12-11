@@ -20,6 +20,8 @@ func _ready() -> void:
 	if PlayerDatatPersist.Dead == true:
 		global_position = PlayerDatatPersist.LastCheckpoint
 
+	PlayerDatatPersist.GiveBomb.connect(GiveBomb)
+	PlayerDatatPersist.RemoveBomb.connect(RemoveBomb)
 
 func _physics_process(delta: float) -> void:
 	controls = PlayerDatatPersist.Controls
@@ -94,6 +96,11 @@ func respawn_hard() -> void:
 func respawn_soft() -> void:
 	global_position = PlayerDatatPersist.LastCheckpoint
 
+func GiveBomb() -> void:
+	HasBomb = true
+
+func RemoveBomb() -> void:
+	HasBomb = false
 
 func die() -> void:
 	var blood_instance:Node2D = blood_scene.instantiate()

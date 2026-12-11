@@ -2,6 +2,10 @@ extends AnimatedSprite2D
 
 @onready var point_light_2d: PointLight2D = $PointLight2D
 @export var HardRespawn:bool = true
+## Will give bomb on respawn if true but will not take bomb if false
+@export var giveBomb: bool = false
+## Will take bomb if true
+@export var takeBomb: bool = false
 @onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
 var opacity:float = 0.24
@@ -27,5 +31,9 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		tweenr.tween_property(self, "opacity", 0.24, 0.1)
 	else:
 		play("Respawn")
+		if giveBomb == true:
+			PlayerDatatPersist.giveBomb()
+		if takeBomb == true:
+			PlayerDatatPersist.removeBomb()
 		await animation_finished
 		PlayerDatatPersist.Dead = false

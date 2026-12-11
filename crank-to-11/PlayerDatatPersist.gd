@@ -1,6 +1,8 @@
 extends Node
 
 signal Crank(Level: int)
+signal GiveBomb()
+signal RemoveBomb()
 
 var LastCheckpoint: Vector2 = Vector2(0,0)
 var Dead: bool = false
@@ -24,3 +26,9 @@ func changeLevel() -> void:
 func levelChanged() -> void:
 	lastlevel = CrankLevel
 	Controls = true
+
+func removeBomb() -> void:
+	RemoveBomb.emit()
+
+func giveBomb() -> void:
+	GiveBomb.emit()

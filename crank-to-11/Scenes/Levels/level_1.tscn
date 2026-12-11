@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://58fkt3bmlm3p"]
+
+[ext_resource type="Texture2D" uid="uid://dbnl61tujyeck" path="res://Assets/bg2.png" id="1_4dpyx"]
+[ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="1_tlcug"]
+
+[node name="Level1" type="Node2D" unique_id=1776660740]
+
+[node name="Backgrounds" type="Node" parent="." unique_id=1354890739]
+
+[node name="Bg" type="Sprite2D" parent="Backgrounds" unique_id=707350202]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(288, 175)
+texture = ExtResource("1_4dpyx")
+
+[node name="RegularGround" type="Node" parent="." unique_id=180655764]
+
+[node name="RegularG2" parent="RegularGround" unique_id=1984129790 instance=ExtResource("1_tlcug")]
+position = Vector2(285, 482)
+scale = Vector2(18.36792, 9.76852)
+
+[node name="RegularG" parent="RegularGround" unique_id=2090086160 instance=ExtResource("1_tlcug")]
+position = Vector2(288, -188)
+scale = Vector2(18.36792, 13.00852)
+
+[node name="RegularG3" parent="RegularGround" unique_id=662072088 instance=ExtResource("1_tlcug")]
+position = Vector2(-15.0000305, 172.00002)
+scale = Vector2(0.8879185, 9.994125)
