@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dnxrvh45taigd"]
+
+[ext_resource type="PackedScene" uid="uid://bvwfgksy1wbt5" path="res://Scenes/dial_card.tscn" id="1_nyuwy"]
+[ext_resource type="Script" uid="uid://dqxfbg8nu33il" path="res://Scenes/crank_ui.gd" id="1_ods2g"]
+
+[node name="CrankUI" type="CanvasLayer" unique_id=1043241683]
+script = ExtResource("1_ods2g")
+
+[node name="DialCard" parent="." unique_id=910171965 instance=ExtResource("1_nyuwy")]
+texture_filter = 1
+animation = &"9"
+frame = 0
+frame_progress = 0.0
+
+[connection signal="animation_finished" from="DialCard" to="." method="_on_dial_card_animation_finished"]

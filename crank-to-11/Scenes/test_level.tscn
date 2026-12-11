@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://bo6g3qsynw57d" path="res://Scenes/death_zone.tscn" id="5_7w7ni"]
 [ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="6_btda1"]
 [ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="8_2yvf5"]
+[ext_resource type="PackedScene" uid="uid://pfvwdr6l1l06" path="res://Scenes/camera_main.tscn" id="9_3ihge"]
+[ext_resource type="PackedScene" uid="uid://4c7u8ct60e0f" path="res://Scenes/next_level_zone.tscn" id="10_akkqd"]
+[ext_resource type="PackedScene" uid="uid://dnxrvh45taigd" path="res://Scenes/crank_ui.tscn" id="11_8v7by"]
 
 [node name="Test Level" type="Node2D" unique_id=1486690679]
 
@@ -23,10 +26,10 @@ position = Vector2(150, 206)
 position = Vector2(452, 207)
 
 [node name="Player" parent="." unique_id=1413816207 instance=ExtResource("1_iti4p")]
-position = Vector2(59, 222)
+position = Vector2(54, 174)
 
 [node name="Explodable" parent="." unique_id=1166416238 instance=ExtResource("4_rsyfn")]
-position = Vector2(614, 143)
+position = Vector2(-50, 141)
 scale = Vector2(4.5999985, 6.080002)
 
 [node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("2_dtjkg")]
@@ -34,32 +37,77 @@ position = Vector2(131, 318.00003)
 scale = Vector2(9.411, 5)
 
 [node name="SlideG" parent="." unique_id=252290575 instance=ExtResource("3_eglq2")]
-position = Vector2(313, 398)
-scale = Vector2(2, 10)
+position = Vector2(313, 430)
+scale = Vector2(2, 12)
 XChange = 0.0
-YChange = -200.0
-DetectZoneXScale = 0.5
-timeS = 0.2
+YChange = -210.0
+DetectZoneXScale = 0.1
+timeS = 0.15
 exploadable = true
 
 [node name="RegularG2" parent="." unique_id=496146811 instance=ExtResource("2_dtjkg")]
 position = Vector2(473, 318)
 scale = Vector2(8, 5)
 
+[node name="RegularG4" parent="." unique_id=1525008061 instance=ExtResource("2_dtjkg")]
+position = Vector2(919.9999, 317.99997)
+scale = Vector2(19.959995, 5)
+
 [node name="RegularG3" parent="." unique_id=1052240479 instance=ExtResource("2_dtjkg")]
-position = Vector2(285.99997, 2)
-scale = Vector2(19.085192, 2.847835)
+position = Vector2(539.99994, -17.000004)
+scale = Vector2(41.098583, 2.847835)
+
+[node name="SlideG2" parent="." unique_id=1584840188 instance=ExtResource("3_eglq2")]
+position = Vector2(651, 398)
+scale = Vector2(2, 10)
+XChange = 200.0
+YChange = -80.0
+DetectZoneXScale = 0.5
+timeS = 0.2
+detecOffsetX = 50.0
+yFirst = true
+timeX = 0.5
+ReturnToStart = true
+
+[node name="SlideG3" parent="." unique_id=486669457 instance=ExtResource("3_eglq2")]
+position = Vector2(906, -160)
+rotation = 3.1415927
+scale = Vector2(2, 10)
+XChange = 0.0
+YChange = 220.0
+DetectZoneXScale = 0.5
+timeS = 0.2
+ReturnToStart = true
+RepeatTimes = 1
+deathzoneU = true
 
 [node name="DeathZone" parent="." unique_id=1282278703 instance=ExtResource("5_7w7ni")]
-position = Vector2(311, 61)
+position = Vector2(312, 32)
 
 [node name="DeathZone2" parent="." unique_id=1754521828 instance=ExtResource("5_7w7ni")]
-position = Vector2(308, 420)
+position = Vector2(315, 367)
 scale = Vector2(27.08, 1)
 
 [node name="RespawnPoint" parent="." unique_id=2131689707 instance=ExtResource("8_2yvf5")]
-position = Vector2(229, 206)
+position = Vector2(57, 206)
 
 [node name="RespawnPoint2" parent="." unique_id=72628305 instance=ExtResource("8_2yvf5")]
-position = Vector2(379, 206)
+position = Vector2(594, 206)
 HardRespawn = false
+
+[node name="CameraMain" parent="." unique_id=621894563 instance=ExtResource("9_3ihge")]
+position = Vector2(289, 164)
+
+[node name="NextLevelZone" parent="." unique_id=1079660823 instance=ExtResource("10_akkqd")]
+position = Vector2(587, 145)
+scale = Vector2(1, 11.960001)
+CrlevelNum = 2
+CameraPosForRoom = Vector2(576, 0)
+
+[node name="NextLevelZone2" parent="." unique_id=1438612053 instance=ExtResource("10_akkqd")]
+position = Vector2(57, 137)
+scale = Vector2(1, 11.960001)
+
+[node name="CrankUI" parent="." unique_id=1043241683 instance=ExtResource("11_8v7by")]
+offset = Vector2(288, 162)
+transform = Transform2D(1, 0, 0, 1, 288, 162)

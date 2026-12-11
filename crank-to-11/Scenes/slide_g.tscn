@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bo6g3qsynw57d" path="res://Scenes/death_zone.tscn" id="5_b0sqs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k06j6"]
-size = Vector2(32, 32)
+size = Vector2(34, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sift6"]
 size = Vector2(20, 61)

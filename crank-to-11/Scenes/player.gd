@@ -11,7 +11,9 @@ const blood_scene:Resource = preload("res://Scenes/bloodeffect.tscn")
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 
+
 @export var HasBomb:bool = true
+var controls:bool = true
 
 func _ready() -> void:
 	hide()
@@ -20,7 +22,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	controls = PlayerDatatPersist.Controls
 	if is_inside_tree():
+		PlayerDatatPersist.Pos = global_position
 		if HasBomb == true:
 			bomb.show()
 		else:
@@ -41,7 +45,7 @@ func _physics_process(delta: float) -> void:
 
 func animation_manager(dir) -> void:
 	if is_on_floor():
-		if dir:
+		if dir and controls == true:
 			anim.play("Run")
 		else:
 			anim.play("Idle")
@@ -62,12 +66,12 @@ func movement(delta: float) -> void:
 		velocity += get_gravity() * delta
 		
 	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
+	if direction and controls == true:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and controls == true:
 		if !HasBomb:
 			velocity.y = JUMP_VELOCITY
 		elif HasBomb:

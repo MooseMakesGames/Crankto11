@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://pfvwdr6l1l06"]
+
+[ext_resource type="Script" uid="uid://choxqau52o5bx" path="res://Scenes/camera_main.gd" id="1_tmsmt"]
+
+[node name="CameraMain" type="Node2D" unique_id=1699442580]
+script = ExtResource("1_tmsmt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=877574264]
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0

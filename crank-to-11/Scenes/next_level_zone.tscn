@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://4c7u8ct60e0f"]
+
+[ext_resource type="Texture2D" uid="uid://lstmsyetjvf0" path="res://Assets/Dead4.png" id="1_3llb6"]
+[ext_resource type="Script" uid="uid://du6wsgupk2bj4" path="res://Scenes/next_level_zone.gd" id="1_8einf"]
+[ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="3_3unix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
+
+[node name="NextLevelZone" type="Area2D" unique_id=1079660823]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_8einf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2037497675]
+shape = SubResource("RectangleShape2D_nf0kp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=386647229]
+texture = ExtResource("1_3llb6")
+
+[node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("3_3unix")]
+position = Vector2(-26, 0)
+collision_layer = 0
+collision_mask = 0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
