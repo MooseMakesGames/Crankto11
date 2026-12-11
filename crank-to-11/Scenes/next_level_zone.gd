@@ -12,6 +12,14 @@ extends Area2D
 @export var CameraFollow: bool = false
 ##Position to set camera
 @export var CameraPosForRoom:Vector2
+##Camere limit left if camera follow true
+@export var LimitLeft: float
+##Camere limit right if camera follow true
+@export var LimitRight: float
+##Camere limit up if camera follow true
+@export var LimitUp: float
+##Camere limit down if camera follow true
+@export var LimitDown: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,14 +33,18 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if PlayerDatatPersist.lastlevel < CrlevelNum:
-		PlayerDatatPersist.CrankLevel = CrlevelNum
-		PlayerDatatPersist.CameraFollow = CameraFollow
-		PlayerDatatPersist.CameraPosForRoom = CameraPosForRoom + Vector2(288,162)
-		regular_g.set_collision_layer_value(1,true)
-		PlayerDatatPersist.Controls = false
-		if hasBomb == true:
-			PlayerDatatPersist.giveBomb()
-		elif hasBomb == false:
-			PlayerDatatPersist.removeBomb()
-		PlayerDatatPersist.changeLevel()
+	PlayerDatatPersist.CameraFollow = CameraFollow
+	PlayerDatatPersist.LimitLeft = LimitLeft
+	PlayerDatatPersist.LimitRight = LimitRight
+	PlayerDatatPersist.LimitUp = LimitUp
+	PlayerDatatPersist.LimitDown = LimitDown
+	
+	PlayerDatatPersist.CrankLevel = CrlevelNum
+	PlayerDatatPersist.CameraPosForRoom = CameraPosForRoom + Vector2(288,162)
+	regular_g.set_collision_layer_value(1,true)
+	PlayerDatatPersist.Controls = false
+	if hasBomb == true:
+		PlayerDatatPersist.giveBomb()
+	elif hasBomb == false:
+		PlayerDatatPersist.removeBomb()
+	PlayerDatatPersist.changeLevel()

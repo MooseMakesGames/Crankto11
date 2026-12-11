@@ -6,5 +6,6 @@
 script = ExtResource("1_tmsmt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=877574264]
-position_smoothing_enabled = true
+process_callback = 0
+limit_smoothed = true
 position_smoothing_speed = 10.0

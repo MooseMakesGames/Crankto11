@@ -7,18 +7,14 @@ func _ready() -> void:
 	PlayerDatatPersist.Crank.connect(on_crank)
 
 
-
 func _process(delta: float) -> void:
 	pass
 
 func on_crank(CrankLevel) -> void:
 	show()
 	dial.play(str(CrankLevel))
-	
-
-
 
 
 func _on_dial_animation_finished() -> void:
-	hide()
 	PlayerDatatPersist.levelChanged()
+	hide()

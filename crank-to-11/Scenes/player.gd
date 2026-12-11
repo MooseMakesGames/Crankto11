@@ -24,13 +24,14 @@ func _ready() -> void:
 	PlayerDatatPersist.RemoveBomb.connect(RemoveBomb)
 
 func _physics_process(delta: float) -> void:
+	PlayerDatatPersist.Pos = global_position
 	controls = PlayerDatatPersist.Controls
 	##Debug mode to be removed before publishing.
 	if Input.is_action_just_pressed("ui_up"):
 		PlayerDatatPersist.debugview = not PlayerDatatPersist.debugview
-	
+	##End of Debug Mode
 	if is_inside_tree():
-		PlayerDatatPersist.Pos = global_position
+		
 		if HasBomb == true:
 			bomb.show()
 		else:
