@@ -11,11 +11,16 @@ var Controls: bool = true
 var Pos: Vector2
 var CameraPosForRoom: Vector2
 var CrankLevel: int = 1
+var lastlevel: int = 0
 var CameraFollow: bool = false
 
 func changeLevel() -> void:
-	Crank.emit(CrankLevel)
+	if lastlevel != CrankLevel:
+		Crank.emit(CrankLevel)
+	else:
+		levelChanged()
 
 
 func levelChanged() -> void:
+	lastlevel = CrankLevel
 	Controls = true
