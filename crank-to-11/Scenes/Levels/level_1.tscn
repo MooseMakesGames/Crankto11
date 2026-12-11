@@ -27,6 +27,13 @@ position = Vector2(861.5, 141)
 scale = Vector2(1.0121528, 1)
 texture = ExtResource("1_4dpyx")
 
+[node name="Bg3" type="Sprite2D" parent="Backgrounds" unique_id=1076024645]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1443, 161)
+scale = Vector2(1.0121528, 1)
+texture = ExtResource("1_4dpyx")
+
 [node name="LevelEnds" type="Node" parent="." unique_id=960870999]
 
 [node name="NextLevelZone" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
@@ -40,15 +47,21 @@ scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 2
 CameraPosForRoom = Vector2(576, 0)
 
+[node name="NextLevelZone3" parent="LevelEnds" unique_id=1516089079 instance=ExtResource("2_iixi8")]
+position = Vector2(1159.0001, 135)
+scale = Vector2(0.5656198, 8.933689)
+CrlevelNum = 3
+CameraPosForRoom = Vector2(1152, 0)
+
 [node name="RegularGround" type="Node" parent="." unique_id=180655764]
 
 [node name="RegularG2" parent="RegularGround" unique_id=1984129790 instance=ExtResource("1_tlcug")]
-position = Vector2(636, 406.00003)
-scale = Vector2(41.480003, 10)
+position = Vector2(1318, 404.00003)
+scale = Vector2(84, 10)
 
-[node name="RegularG" parent="RegularGround" unique_id=2090086160 instance=ExtResource("1_tlcug")]
-position = Vector2(298, -86)
-scale = Vector2(20, 10)
+[node name="RegularG4" parent="RegularGround" unique_id=1454021278 instance=ExtResource("1_tlcug")]
+position = Vector2(1317.0001, -135)
+scale = Vector2(84, 10)
 
 [node name="RegularG3" parent="RegularGround" unique_id=662072088 instance=ExtResource("1_tlcug")]
 position = Vector2(-15.0000305, 172.00002)
@@ -62,7 +75,47 @@ offset_top = 88.0
 offset_right = 803.0
 offset_bottom = 147.0
 text = "Watch out for these Guys
-They can come from [i]ANYWHERE[i] ;]"
+They can come from [i]ANYWHERE[/i] ;]"
+
+[node name="TextBox3" parent="Text" unique_id=1685225847 instance=ExtResource("4_jv26f")]
+offset_left = 40.0
+offset_top = 127.0
+offset_right = 140.0
+offset_bottom = 186.0
+text = "Can you Walk to the other side?
+         ==>"
+HideOnExit = true
+
+[node name="TextBox4" parent="Text" unique_id=1595198072 instance=ExtResource("4_jv26f")]
+offset_left = 416.0
+offset_top = 114.0
+offset_right = 528.0
+offset_bottom = 245.0
+text = "GOOD JOB :D
+      _
+     /(|
+    (  :
+   __\\  \\  _____
+ (____)  `|
+(____)|   |
+ (____).__|
+  (___)__.|_____"
+
+[node name="TextBox2" parent="Text" unique_id=1497907798 instance=ExtResource("4_jv26f")]
+offset_left = 1210.0
+offset_top = 129.0
+offset_right = 1333.0
+offset_bottom = 188.0
+text = "Press [i]SPACE[/i] to Jump [i]or whatever key you bound jump to[/i]"
+HideOnExit = true
+
+[node name="TextBox5" parent="Text" unique_id=1549278200 instance=ExtResource("4_jv26f")]
+offset_left = 1401.0
+offset_top = 162.0
+offset_right = 1537.0
+offset_bottom = 221.0
+text = "Oh you didn't jump
+...Thats okay I guess"
 
 [node name="SlideGround" type="Node" parent="." unique_id=220890145]
 
@@ -75,24 +128,49 @@ detecOffsetX = -60.0
 ReturnToStart = true
 WaitTime = 1.0
 
+[node name="SlideG4" parent="SlideGround" unique_id=1271890211 instance=ExtResource("4_xgxfi")]
+position = Vector2(1647, -134.99998)
+rotation = 3.1415927
+scale = Vector2(1, 10)
+XChange = 0.0
+YChange = 250.0
+detecOffsetX = 100.0
+ReturnToStart = true
+
 [node name="SlideG2" parent="SlideGround" unique_id=1295688320 instance=ExtResource("4_xgxfi")]
 position = Vector2(1108, 278)
 rotation = -1.5707964
 scale = Vector2(2, 2.8)
-XChange = -180.0
+XChange = -200.0
 YChange = -35.0
 detecOffsetX = 30.0
 yFirst = true
+timeY = 0.05
 deathzoneU = true
 deathZoneOffTweenEnd = true
+
+[node name="SlideG3" parent="SlideGround" unique_id=2055827498 instance=ExtResource("4_xgxfi")]
+position = Vector2(1109, 172)
+rotation = -4.712389
+scale = Vector2(1, 3)
+XChange = 200.0
+YChange = 0.0
+ReturnToStart = true
+deathzoneU = true
+deathZoneOffTweenEnd = true
+HiddenAtStart = true
 
 [node name="PlayerStuff" type="Node" parent="." unique_id=1137760068]
 
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(597, 229)
+position = Vector2(1173, 220)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
-position = Vector2(598, 214)
+position = Vector2(602, 212)
+takeBomb = true
+
+[node name="RespawnPoint2" parent="PlayerStuff" unique_id=1552894197 instance=ExtResource("7_rb0md")]
+position = Vector2(1188, 212)
 takeBomb = true
 
 [node name="CrankUI" parent="." unique_id=1043241683 instance=ExtResource("5_cyadu")]

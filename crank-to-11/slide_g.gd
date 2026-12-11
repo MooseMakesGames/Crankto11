@@ -49,6 +49,8 @@ var targetPos:Vector2
 @export var deathZoneOffTweenEnd:bool = false
 ## Can Be blown up, aka exploadable
 @export var exploadable:bool = false
+## Hides to start, will be visible once tween starts also wont be touchable until tween starts
+@export var HiddenAtStart:bool = false
 
 var ogpos:Vector2
 var RepeatCount:int = 0
@@ -61,6 +63,11 @@ func _ready() -> void:
 	collision_shape_2d.position.x = detecOffsetX
 	collision_shape_2d.position.y = detecOffsetY - 46.5
 	ogpos = position
+	if HiddenAtStart == true:
+		hide()
+		set_collision_layer_value(1,false)
+	else:
+		show()
 	
 	if exploadable == true:
 		set_collision_layer_value(3, true)
@@ -79,6 +86,8 @@ func _ready() -> void:
 
 func _on_detector_body_entered(body: Node2D) -> void:
 	if RepeatCount <= RepeatTimes:
+		show()
+		set_collision_layer_value(1,true)
 		if xFirst == false and yFirst == false:
 			var tween = create_tween()
 			tween.tween_property(self, "global_position", targetPos, timeS)
