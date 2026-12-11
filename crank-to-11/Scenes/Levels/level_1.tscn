@@ -2,6 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://dbnl61tujyeck" path="res://Assets/bg2.png" id="1_4dpyx"]
 [ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="1_tlcug"]
+[ext_resource type="PackedScene" uid="uid://4c7u8ct60e0f" path="res://Scenes/next_level_zone.tscn" id="2_iixi8"]
+[ext_resource type="PackedScene" uid="uid://gvafkcfs2asl" path="res://Scenes/player.tscn" id="4_cyadu"]
+[ext_resource type="PackedScene" uid="uid://b3q7ip2ms3yo7" path="res://Scenes/text_box.tscn" id="4_jv26f"]
+[ext_resource type="PackedScene" uid="uid://mcaco28fjj02" path="res://Scenes/slide_g.tscn" id="4_xgxfi"]
+[ext_resource type="PackedScene" uid="uid://dnxrvh45taigd" path="res://Scenes/crank_ui.tscn" id="5_cyadu"]
+[ext_resource type="PackedScene" uid="uid://pfvwdr6l1l06" path="res://Scenes/camera_main.tscn" id="7_5f3p6"]
+[ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="7_rb0md"]
 
 [node name="Level1" type="Node2D" unique_id=1776660740]
 
@@ -13,16 +20,84 @@ texture_repeat = 2
 position = Vector2(288, 175)
 texture = ExtResource("1_4dpyx")
 
+[node name="Bg2" type="Sprite2D" parent="Backgrounds" unique_id=2031636717]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(861.5, 141)
+scale = Vector2(1.0121528, 1)
+texture = ExtResource("1_4dpyx")
+
+[node name="LevelEnds" type="Node" parent="." unique_id=960870999]
+
+[node name="NextLevelZone" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
+position = Vector2(18, 158)
+scale = Vector2(0.5656198, 8.933689)
+hasBomb = true
+
+[node name="NextLevelZone2" parent="LevelEnds" unique_id=615998104 instance=ExtResource("2_iixi8")]
+position = Vector2(584, 144)
+scale = Vector2(0.5656198, 8.933689)
+CrlevelNum = 2
+CameraPosForRoom = Vector2(576, 0)
+
 [node name="RegularGround" type="Node" parent="." unique_id=180655764]
 
 [node name="RegularG2" parent="RegularGround" unique_id=1984129790 instance=ExtResource("1_tlcug")]
-position = Vector2(285, 482)
-scale = Vector2(18.36792, 9.76852)
+position = Vector2(636, 406.00003)
+scale = Vector2(41.480003, 10)
 
 [node name="RegularG" parent="RegularGround" unique_id=2090086160 instance=ExtResource("1_tlcug")]
-position = Vector2(288, -188)
-scale = Vector2(18.36792, 13.00852)
+position = Vector2(298, -86)
+scale = Vector2(20, 10)
 
 [node name="RegularG3" parent="RegularGround" unique_id=662072088 instance=ExtResource("1_tlcug")]
 position = Vector2(-15.0000305, 172.00002)
 scale = Vector2(0.8879185, 9.994125)
+
+[node name="Text" type="Node" parent="." unique_id=1388493422]
+
+[node name="TextBox" parent="Text" unique_id=655161147 instance=ExtResource("4_jv26f")]
+offset_left = 703.0
+offset_top = 88.0
+offset_right = 803.0
+offset_bottom = 147.0
+text = "Watch out for these Guys
+They can come from [i]ANYWHERE[i] ;]"
+
+[node name="SlideGround" type="Node" parent="." unique_id=220890145]
+
+[node name="SlideG" parent="SlideGround" unique_id=1820461307 instance=ExtResource("4_xgxfi")]
+position = Vector2(767, 406.00003)
+scale = Vector2(1, 10)
+XChange = 0.0
+YChange = -100.0
+detecOffsetX = -60.0
+ReturnToStart = true
+WaitTime = 1.0
+
+[node name="SlideG2" parent="SlideGround" unique_id=1295688320 instance=ExtResource("4_xgxfi")]
+position = Vector2(1108, 278)
+rotation = -1.5707964
+scale = Vector2(2, 2.8)
+XChange = -180.0
+YChange = -35.0
+detecOffsetX = 30.0
+yFirst = true
+deathzoneU = true
+deathZoneOffTweenEnd = true
+
+[node name="PlayerStuff" type="Node" parent="." unique_id=1137760068]
+
+[node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
+position = Vector2(597, 229)
+
+[node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
+position = Vector2(598, 214)
+takeBomb = true
+
+[node name="CrankUI" parent="." unique_id=1043241683 instance=ExtResource("5_cyadu")]
+visible = false
+offset = Vector2(288, 162)
+transform = Transform2D(1, 0, 0, 1, 288, 162)
+
+[node name="CameraMain" parent="." unique_id=1699442580 instance=ExtResource("7_5f3p6")]

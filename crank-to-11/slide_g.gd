@@ -21,6 +21,8 @@ var targetPos:Vector2
 @export var timeS:float = 0.1
 ## Offset of detection zone left or right + = right - = left
 @export var detecOffsetX:float = 0
+## Offset of detection zone up or down + = down - = up
+@export var detecOffsetY:float = 0
 ## Change X value first than Y *if not selected then will tween both x and y at once, only xFirst or yFirst not both
 @export var xFirst:bool = false
 ## Change Y value first than X *if not selected then will tween both x and y at once, only xFirst or yFirst not both
@@ -31,6 +33,8 @@ var targetPos:Vector2
 @export var timeY:float = 0.1
 ##Return to start after finished
 @export var ReturnToStart:bool = false
+##How long to wait before returning
+@export var WaitTime:float = 0.2
 ## How many times will the trap repeat if return to start is active, 0 will deactivate after one go
 @export var RepeatTimes:int = 0
 ## Activate or deactivate killing upon touching the top of the object
@@ -41,6 +45,8 @@ var targetPos:Vector2
 @export var deathzoneR:bool = false
 ## Activate Deathzone after tween is finished requires deathzones to be turned on
 @export var deathZoneOnTweenEnd:bool = false
+## Removes Deathzone after tween is finished requires deathzones to be turned on
+@export var deathZoneOffTweenEnd:bool = false
 ## Can Be blown up, aka exploadable
 @export var exploadable:bool = false
 
@@ -53,6 +59,7 @@ func _ready() -> void:
 	targetPos.y = position.y+YChange
 	collision_shape_2d.scale.x = DetectZoneXScale
 	collision_shape_2d.position.x = detecOffsetX
+	collision_shape_2d.position.y = detecOffsetY - 46.5
 	ogpos = position
 	
 	if exploadable == true:
@@ -111,16 +118,24 @@ func turnOnDeathZone() -> void:
 			death_zone_l.Active = true
 		if deathzoneR == true:
 			death_zone_r.Active = true
+	if deathZoneOffTweenEnd:
+			death_zone_u.Active = false
+			death_zone_l.Active = false
+			death_zone_r.Active = false
 
 func returnHome() -> void:
-	var tweenh = create_tween()
-	tweenh.tween_property(self,"global_position",ogpos,timeS)
-	RepeatCount += 1
-	
+	var tweenT = create_tween()
+	tweenT.tween_property(self,"position",global_position,WaitTime)
 	if deathZoneOnTweenEnd == true:
 		death_zone_u.Active = false
 		death_zone_l.Active = false
 		death_zone_r.Active = false
+		
+	await tweenT.finished
+	var tweenh = create_tween()
+	tweenh.tween_property(self,"global_position",ogpos,timeS)
+	RepeatCount += 1
+	
 
 func explode() -> void:
 	var Y = scale.y

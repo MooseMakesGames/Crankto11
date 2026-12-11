@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bo6g3qsynw57d" path="res://Scenes/death_zone.tscn" id="5_b0sqs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k06j6"]
-size = Vector2(34, 32)
+size = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sift6"]
 size = Vector2(20, 61)
@@ -30,20 +30,26 @@ collision_mask = 2
 position = Vector2(0, -46.5)
 shape = SubResource("RectangleShape2D_sift6")
 
+[node name="Arrow2" type="Sprite2D" parent="Detector/CollisionShape2D" unique_id=124324037]
+position = Vector2(4.172325e-07, -1.9073486e-06)
+scale = Vector2(0.62500006, 1.9062499)
+texture = ExtResource("3_sift6")
+script = ExtResource("4_b0sqs")
+
 [node name="Arrow" type="Sprite2D" parent="." unique_id=1480869995]
 texture = ExtResource("3_sift6")
 script = ExtResource("4_b0sqs")
 
 [node name="DeathZoneL" parent="." unique_id=1282278703 instance=ExtResource("5_b0sqs")]
-position = Vector2(-17, -2.1175824e-22)
+position = Vector2(-16, -1.2621775e-29)
 scale = Vector2(0.2, 1.6)
 
 [node name="DeathZoneR" parent="." unique_id=1148596300 instance=ExtResource("5_b0sqs")]
-position = Vector2(17, 4.2351647e-22)
+position = Vector2(16, 1.5046328e-36)
 scale = Vector2(0.2, 1.6)
 
 [node name="DeathZoneU" parent="." unique_id=393938060 instance=ExtResource("5_b0sqs")]
 position = Vector2(0, -15)
-scale = Vector2(1.6, 0.2)
+scale = Vector2(1.5, 0.2)
 
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="3_3unix"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nf0kp"]
+size = Vector2(29, 32)
 
 [sub_resource type="Gradient" id="Gradient_3unix"]
 offsets = PackedFloat32Array(0, 0.51428574, 1)
@@ -19,9 +20,12 @@ collision_mask = 8
 script = ExtResource("1_8einf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2037497675]
+position = Vector2(4.5, 0)
 shape = SubResource("RectangleShape2D_nf0kp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=386647229]
+position = Vector2(1.5, 0)
+scale = Vector2(1.09375, 1)
 texture = ExtResource("1_3llb6")
 
 [node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("3_3unix")]

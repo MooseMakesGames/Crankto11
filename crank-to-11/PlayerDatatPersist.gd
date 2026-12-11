@@ -9,6 +9,8 @@ var Dead: bool = false
 var HardReset: bool = true
 var Controls: bool = true
 
+var debugview: bool = false
+
 #Room Data
 var Pos: Vector2
 var CameraPosForRoom: Vector2
