@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://cwimj3vc58kmq" path="res://Assets/monogram-extended-italic.ttf" id="2_ot2p7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_puhwe"]
-size = Vector2(20, 134)
+size = Vector2(27, 133)
 
 [node name="TextBox" type="RichTextLabel" unique_id=655161147]
 offset_right = 90.0
@@ -22,7 +22,7 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=292590234]
-position = Vector2(10, 66)
+position = Vector2(13.5, 66.5)
 shape = SubResource("RectangleShape2D_puhwe")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

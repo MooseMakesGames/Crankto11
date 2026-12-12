@@ -40,12 +40,6 @@ scale = Vector2(1, 11.960001)
 CrlevelNum = 2
 CameraPosForRoom = Vector2(576, 0)
 
-[node name="NextLevelZone2" parent="." unique_id=1438612053 instance=ExtResource("10_akkqd")]
-position = Vector2(52, 120)
-scale = Vector2(1, 11.960001)
-hasBomb = true
-CameraFollow = true
-
 [node name="RegularG" parent="." unique_id=1984129790 instance=ExtResource("2_dtjkg")]
 position = Vector2(131, 318.00003)
 scale = Vector2(9.411, 5)

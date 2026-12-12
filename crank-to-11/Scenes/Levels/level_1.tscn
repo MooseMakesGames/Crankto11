@@ -48,15 +48,22 @@ texture = ExtResource("1_4dpyx")
 [node name="Bg5" type="Sprite2D" parent="Backgrounds" unique_id=756750760]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(2606, -30.5)
-scale = Vector2(1.0121528, 3.7191358)
+position = Vector2(2606, -270.99994)
+scale = Vector2(1.0121528, 5.2037034)
 texture = ExtResource("1_4dpyx")
 
 [node name="Bg6" type="Sprite2D" parent="Backgrounds" unique_id=1729270040]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(3186, -26)
-scale = Vector2(1.0121528, 3.7191358)
+position = Vector2(3186, -252.74998)
+scale = Vector2(1.0121528, 5.118827)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg7" type="Sprite2D" parent="Backgrounds" unique_id=1945865018]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(3769, -261.74994)
+scale = Vector2(1.0121528, 5.1743827)
 texture = ExtResource("1_4dpyx")
 
 [node name="LevelEnds" type="Node" parent="." unique_id=960870999]
@@ -82,10 +89,19 @@ CameraPosForRoom = Vector2(1728, 0)
 [node name="NextLevelZone5" parent="LevelEnds" unique_id=2118055591 instance=ExtResource("2_iixi8")]
 position = Vector2(3367, -268)
 scale = Vector2(0.5656198, 8.933689)
-CrlevelNum = 5
+CrlevelNum = 6
 hasBomb = true
-CameraFollow = true
-CameraPosForRoom = Vector2(2304, 0)
+CameraPosForRoom = Vector2(3340, -350)
+LimitLeft = 2321.0
+LimitRight = 100000.0
+LimitUp = -10000000.0
+LimitDown = 364.0
+
+[node name="NextLevelZone7" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
+position = Vector2(4002.0002, -272)
+scale = Vector2(0.5656198, 8.933689)
+CrlevelNum = 7
+CameraPosForRoom = Vector2(3986, -350)
 LimitLeft = 2321.0
 LimitRight = 100000.0
 LimitUp = -10000000.0
@@ -145,6 +161,10 @@ scale = Vector2(13, 10)
 position = Vector2(3559, 31.000002)
 scale = Vector2(13, 10)
 
+[node name="RegularG13" parent="RegularGround" unique_id=84931412 instance=ExtResource("1_tlcug")]
+position = Vector2(4172, 31)
+scale = Vector2(25.439999, 10)
+
 [node name="RegularG4" parent="RegularGround" unique_id=1454021278 instance=ExtResource("1_tlcug")]
 position = Vector2(1181, -135)
 scale = Vector2(84, 10)
@@ -164,15 +184,6 @@ scale = Vector2(14.806113, 0.8919134)
 [node name="DeathZone5" parent="RegularGround" unique_id=1992391486 instance=ExtResource("5_afv7b")]
 position = Vector2(3187.9998, 348)
 scale = Vector2(54.40612, 0.8919134)
-
-[node name="DeathZone3" parent="RegularGround" unique_id=994764207 instance=ExtResource("5_afv7b")]
-position = Vector2(3518, -349)
-scale = Vector2(14.806113, 0.8919134)
-
-[node name="DeathZone4" parent="RegularGround" unique_id=641992155 instance=ExtResource("5_afv7b")]
-position = Vector2(3670.0002, -215)
-rotation = 1.5707964
-scale = Vector2(14.806113, 0.8919134)
 
 [node name="DeathZone6" parent="RegularGround" unique_id=245428677 instance=ExtResource("5_afv7b")]
 position = Vector2(3566.0002, 279)
@@ -237,12 +248,29 @@ offset_bottom = 199.0
 text = "You cant jump carrying that heavy [i]BOMB[/i]"
 
 [node name="TextBox8" parent="Text" unique_id=944742343 instance=ExtResource("4_jv26f")]
-offset_left = 3406.0
-offset_top = -265.0
-offset_right = 3548.0
-offset_bottom = -206.0
-text = "Thats all I have made so far, cheers for the playtest."
-ShowOnEnter = false
+offset_left = 3392.0
+offset_top = -244.0
+offset_right = 3534.0
+offset_bottom = -185.0
+text = "[i]Oh you made it...[/i]
+...Well thats all the game I got, [i]bye[/i]"
+HideOnExit = true
+
+[node name="TextBox9" parent="Text" unique_id=1570771242 instance=ExtResource("4_jv26f")]
+offset_left = 3484.0
+offset_top = -233.0
+offset_right = 3655.0
+offset_bottom = -174.0
+text = "No [i]Really[/i] Thats it"
+HideOnExit = true
+
+[node name="TextBox10" parent="Text" unique_id=1257506254 instance=ExtResource("4_jv26f")]
+offset_left = 3608.0
+offset_top = -228.0
+offset_right = 3779.0
+offset_bottom = -169.0
+text = "Ignore The [i]BOMBS[/i]"
+HideOnExit = true
 
 [node name="TextBox7" parent="Text" unique_id=953243116 instance=ExtResource("4_jv26f")]
 offset_left = 1770.0
@@ -304,6 +332,7 @@ YChange = 0.0
 detecOffsetX = -20.0
 ReturnToStart = true
 WaitTime = 1.0
+deathzoneL = true
 
 [node name="SlideG7" parent="SlideGround" unique_id=1530069241 instance=ExtResource("4_xgxfi")]
 position = Vector2(3325, 30.000029)
@@ -315,6 +344,14 @@ DetectZoneXScale = 2.0
 detecOffsetX = -20.0
 ReturnToStart = true
 WaitTime = 1.0
+
+[node name="SlideG8" parent="SlideGround" unique_id=193830570 instance=ExtResource("4_xgxfi")]
+position = Vector2(3920, -448.99994)
+rotation = -6.2831855
+scale = Vector2(4.84304, 20.017529)
+XChange = 0.0
+YChange = 0.0
+exploadable = true
 
 [node name="SlideG6" parent="SlideGround" unique_id=851739664 instance=ExtResource("4_xgxfi")]
 position = Vector2(2716, -214)
@@ -334,8 +371,11 @@ deathzoneU = true
 [node name="BombDispenser" parent="PlayerStuff" unique_id=387571450 instance=ExtResource("9_afv7b")]
 position = Vector2(1824, 212)
 
+[node name="BombDispenser2" parent="PlayerStuff" unique_id=1422811771 instance=ExtResource("9_afv7b")]
+position = Vector2(3641, -161)
+
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(44, 229)
+position = Vector2(4019, -145)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)
@@ -352,14 +392,10 @@ HardRespawn = false
 [node name="RespawnPoint4" parent="PlayerStuff" unique_id=748254061 instance=ExtResource("7_rb0md")]
 position = Vector2(2339, 213)
 
-[node name="RespawnPoint5" parent="PlayerStuff" unique_id=1839874439 instance=ExtResource("7_rb0md")]
-position = Vector2(3392, -161)
-HardRespawn = false
-giveBomb = true
-
 [node name="CameraMain" parent="." unique_id=1699442580 instance=ExtResource("7_5f3p6")]
 position = Vector2(576, 0)
 
 [node name="CrankUI" parent="." unique_id=1043241683 instance=ExtResource("5_cyadu")]
+visible = false
 offset = Vector2(288, 162)
 transform = Transform2D(1, 0, 0, 1, 288, 162)
