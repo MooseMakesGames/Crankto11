@@ -4,10 +4,10 @@ const explosion_scene:Resource = preload("res://Scenes/explosioneffect.tscn")
 
 @onready var collision_shape_2d: CollisionShape2D = $Detector/CollisionShape2D
 @onready var detector: Area2D = $Detector
-@onready var death_zone_l: Area2D = $DeathZoneL
-@onready var death_zone_r: Area2D = $DeathZoneR
-@onready var death_zone_u: Area2D = $DeathZoneU
-
+@onready var death_zone_l: Area2D = $DeathZoneGroup/DeathZoneL
+@onready var death_zone_r: Area2D = $DeathZoneGroup/DeathZoneR
+@onready var death_zone_u: Area2D = $DeathZoneGroup/DeathZoneU
+@onready var death_zone_group: Node2D = $DeathZoneGroup
 
 
 
@@ -63,9 +63,13 @@ func _ready() -> void:
 	collision_shape_2d.position.x = detecOffsetX
 	collision_shape_2d.position.y = detecOffsetY - 46.5
 	ogpos = position
+	
 	if HiddenAtStart == true:
 		hide()
 		set_collision_layer_value(1,false)
+		death_zone_u.Active = false
+		death_zone_l.Active = false
+		death_zone_r.Active = false
 	else:
 		show()
 	
@@ -88,6 +92,14 @@ func _on_detector_body_entered(body: Node2D) -> void:
 	if RepeatCount <= RepeatTimes:
 		show()
 		set_collision_layer_value(1,true)
+		if deathZoneOnTweenEnd == false:
+			if deathzoneU == true:
+				death_zone_u.Active = true
+			if deathzoneL == true:
+				death_zone_l.Active = true
+			if deathzoneR == true:
+				death_zone_r.Active = true
+			
 		if xFirst == false and yFirst == false:
 			var tween = create_tween()
 			tween.tween_property(self, "global_position", targetPos, timeS)

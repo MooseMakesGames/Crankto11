@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://pfvwdr6l1l06" path="res://Scenes/camera_main.tscn" id="7_5f3p6"]
 [ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="7_rb0md"]
 [ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="9_afv7b"]
+[ext_resource type="PackedScene" uid="uid://drjdavn1vrrkr" path="res://Scenes/death_count.tscn" id="13_7r2dd"]
 
 [node name="Level1" type="Node2D" unique_id=1776660740]
 position = Vector2(2, 0)
@@ -66,6 +67,48 @@ position = Vector2(3769, -261.74994)
 scale = Vector2(1.0121528, 5.1743827)
 texture = ExtResource("1_4dpyx")
 
+[node name="Bg8" type="Sprite2D" parent="Backgrounds" unique_id=540894689]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(4293, -254)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg9" type="Sprite2D" parent="Backgrounds" unique_id=1755501337]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(4852, -271)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg10" type="Sprite2D" parent="Backgrounds" unique_id=1331823794]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(5383, -269)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg11" type="Sprite2D" parent="Backgrounds" unique_id=534461316]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(5942, -286)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg12" type="Sprite2D" parent="Backgrounds" unique_id=1412393386]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(6462, -280)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg13" type="Sprite2D" parent="Backgrounds" unique_id=1799242710]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(7021, -297)
+scale = Vector2(1, 5)
+texture = ExtResource("1_4dpyx")
+
 [node name="LevelEnds" type="Node" parent="." unique_id=960870999]
 
 [node name="NextLevelZone2" parent="LevelEnds" unique_id=615998104 instance=ExtResource("2_iixi8")]
@@ -73,6 +116,10 @@ position = Vector2(584, 144)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 2
 CameraPosForRoom = Vector2(576, 0)
+
+[node name="NextLevelZone9" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
+position = Vector2(18, 134)
+scale = Vector2(0.5656198, 8.933689)
 
 [node name="NextLevelZone3" parent="LevelEnds" unique_id=1516089079 instance=ExtResource("2_iixi8")]
 position = Vector2(1159.0001, 135)
@@ -90,6 +137,16 @@ CameraPosForRoom = Vector2(1728, 0)
 position = Vector2(3367, -268)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 6
+CameraPosForRoom = Vector2(3340, -350)
+LimitLeft = 2321.0
+LimitRight = 6679.0
+LimitUp = -10000000.0
+LimitDown = 364.0
+
+[node name="NextLevelZone8" parent="LevelEnds" unique_id=727985136 instance=ExtResource("2_iixi8")]
+position = Vector2(6679, -402)
+scale = Vector2(0.5656198, 8.933689)
+CrlevelNum = 8
 hasBomb = true
 CameraPosForRoom = Vector2(3340, -350)
 LimitLeft = 2321.0
@@ -97,15 +154,16 @@ LimitRight = 100000.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="NextLevelZone7" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone7" parent="LevelEnds" unique_id=512030735 instance=ExtResource("2_iixi8")]
 position = Vector2(4002.0002, -272)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 7
+CameraFollow = true
 CameraPosForRoom = Vector2(3986, -350)
-LimitLeft = 2321.0
+LimitLeft = 4002.0
 LimitRight = 100000.0
 LimitUp = -10000000.0
-LimitDown = 364.0
+LimitDown = -20.0
 
 [node name="NextLevelZone6" parent="LevelEnds" unique_id=1884105049 instance=ExtResource("2_iixi8")]
 position = Vector2(2323, 142)
@@ -115,7 +173,7 @@ hasBomb = true
 CameraFollow = true
 CameraPosForRoom = Vector2(2304, 0)
 LimitLeft = 2321.0
-LimitRight = 100000.0
+LimitRight = 3367.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
@@ -162,8 +220,33 @@ position = Vector2(3559, 31.000002)
 scale = Vector2(13, 10)
 
 [node name="RegularG13" parent="RegularGround" unique_id=84931412 instance=ExtResource("1_tlcug")]
-position = Vector2(4172, 31)
-scale = Vector2(25.439999, 10)
+position = Vector2(4009.001, 31)
+scale = Vector2(23.200008, 10)
+
+[node name="RegularG14" parent="RegularGround" unique_id=918950926 instance=ExtResource("1_tlcug")]
+position = Vector2(4540.0005, 31.000002)
+scale = Vector2(4.9199886, 10)
+
+[node name="RegularG15" parent="RegularGround" unique_id=834718360 instance=ExtResource("1_tlcug")]
+position = Vector2(4775.0005, 31.000002)
+scale = Vector2(4.9199886, 10)
+
+[node name="RegularG17" parent="RegularGround" unique_id=1750059052 instance=ExtResource("1_tlcug")]
+position = Vector2(5030, 31)
+scale = Vector2(4.9199886, 10)
+
+[node name="RegularG18" parent="RegularGround" unique_id=1495492126 instance=ExtResource("1_tlcug")]
+position = Vector2(5275, 31.000002)
+scale = Vector2(16.91997, 10)
+
+[node name="RegularG19" parent="RegularGround" unique_id=912738730 instance=ExtResource("1_tlcug")]
+position = Vector2(6553.0005, -132)
+scale = Vector2(16.91997, 10)
+
+[node name="RegularG16" parent="RegularGround" unique_id=549862082 instance=ExtResource("1_tlcug")]
+visible = false
+position = Vector2(4903.0005, 31.000002)
+scale = Vector2(3.0799885, 10)
 
 [node name="RegularG4" parent="RegularGround" unique_id=1454021278 instance=ExtResource("1_tlcug")]
 position = Vector2(1181, -135)
@@ -183,6 +266,14 @@ scale = Vector2(14.806113, 0.8919134)
 
 [node name="DeathZone5" parent="RegularGround" unique_id=1992391486 instance=ExtResource("5_afv7b")]
 position = Vector2(3187.9998, 348)
+scale = Vector2(54.40612, 0.8919134)
+
+[node name="DeathZone7" parent="RegularGround" unique_id=1820826239 instance=ExtResource("5_afv7b")]
+position = Vector2(4731, -6.0796738e-06)
+scale = Vector2(54.40612, 0.8919134)
+
+[node name="DeathZone8" parent="RegularGround" unique_id=1065497507 instance=ExtResource("5_afv7b")]
+position = Vector2(5921.9995, -8.000001)
 scale = Vector2(54.40612, 0.8919134)
 
 [node name="DeathZone6" parent="RegularGround" unique_id=245428677 instance=ExtResource("5_afv7b")]
@@ -272,6 +363,36 @@ offset_bottom = -169.0
 text = "Ignore The [i]BOMBS[/i]"
 HideOnExit = true
 
+[node name="TextBox11" parent="Text" unique_id=86778291 instance=ExtResource("4_jv26f")]
+offset_left = 4029.0
+offset_top = -236.0
+offset_right = 4200.0
+offset_bottom = -177.0
+text = "Fine Then..."
+HideOnExit = true
+
+[node name="TextBox12" parent="Text" unique_id=1069400512 instance=ExtResource("4_jv26f")]
+offset_left = 4126.0
+offset_top = -239.0
+offset_right = 4297.0
+offset_bottom = -180.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/italics_font_size = 24
+text = "Lets [i]PLAY[/i]"
+HideOnExit = true
+
+[node name="TextBox13" parent="Text" unique_id=1345364895 instance=ExtResource("4_jv26f")]
+offset_left = 4861.0
+offset_top = -110.0
+offset_right = 5032.0
+offset_bottom = -51.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+text = "[i]HAVING FUN?[/i]"
+ShowOnEnter = false
+
 [node name="TextBox7" parent="Text" unique_id=953243116 instance=ExtResource("4_jv26f")]
 offset_left = 1770.0
 offset_top = 117.0
@@ -300,6 +421,66 @@ YChange = 250.0
 detecOffsetX = 100.0
 ReturnToStart = true
 
+[node name="SlideG14" parent="SlideGround" unique_id=1870866184 instance=ExtResource("4_xgxfi")]
+position = Vector2(5473, -579)
+rotation = 3.1415927
+scale = Vector2(1.36, 10)
+XChange = 0.0
+YChange = 250.0
+detecOffsetX = 80.0
+ReturnToStart = true
+WaitTime = 0.5
+deathzoneU = true
+
+[node name="SlideG15" parent="SlideGround" unique_id=740173623 instance=ExtResource("4_xgxfi")]
+position = Vector2(5947, -144)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 10.0
+detecOffsetY = 20.0
+WaitTime = 0.5
+deathzoneU = true
+
+[node name="SlideG16" parent="SlideGround" unique_id=813219313 instance=ExtResource("4_xgxfi")]
+position = Vector2(6136, -184)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+timeS = 0.15
+detecOffsetX = 10.0
+detecOffsetY = 25.0
+WaitTime = 0.5
+deathzoneU = true
+
+[node name="SlideG17" parent="SlideGround" unique_id=293380512 instance=ExtResource("4_xgxfi")]
+position = Vector2(6275, -227.00003)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -210.0
+YChange = 0.0
+timeS = 0.15
+detecOffsetX = 10.0
+detecOffsetY = 25.0
+WaitTime = 0.5
+deathzoneU = true
+
+[node name="SlideG18" parent="SlideGround" unique_id=272394042 instance=ExtResource("4_xgxfi")]
+position = Vector2(6409, -269.99997)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -200.0
+YChange = 0.0
+timeS = 0.15
+detecOffsetX = 10.0
+detecOffsetY = 25.0
+WaitTime = 0.5
+deathzoneU = true
+
 [node name="SlideG2" parent="SlideGround" unique_id=1295688320 instance=ExtResource("4_xgxfi")]
 position = Vector2(1108, 278)
 rotation = -1.5707964
@@ -323,6 +504,46 @@ deathzoneU = true
 deathZoneOffTweenEnd = true
 HiddenAtStart = true
 
+[node name="SlideG11" parent="SlideGround" unique_id=151179495 instance=ExtResource("4_xgxfi")]
+position = Vector2(4969.0005, -179)
+rotation = -7.853982
+scale = Vector2(1, 1.1600782)
+XChange = -200.0
+YChange = 0.0
+detecOffsetY = -40.0
+ReturnToStart = true
+deathzoneU = true
+deathzoneL = true
+deathzoneR = true
+deathZoneOffTweenEnd = true
+HiddenAtStart = true
+
+[node name="SlideG12" parent="SlideGround" unique_id=742561773 instance=ExtResource("4_xgxfi")]
+position = Vector2(5312, -90)
+rotation = -7.853982
+XChange = -400.0
+YChange = -50.0
+DetectZoneXScale = 2.0
+detecOffsetX = 60.0
+detecOffsetY = -220.0
+yFirst = true
+timeX = 0.6
+deathzoneU = true
+deathZoneOffTweenEnd = true
+
+[node name="SlideG13" parent="SlideGround" unique_id=778758238 instance=ExtResource("4_xgxfi")]
+position = Vector2(5473, -90)
+rotation = -7.853982
+XChange = -400.0
+YChange = -50.0
+DetectZoneXScale = 2.0
+detecOffsetX = 60.0
+detecOffsetY = -220.0
+yFirst = true
+timeX = 0.6
+deathzoneU = true
+deathZoneOffTweenEnd = true
+
 [node name="SlideG5" parent="SlideGround" unique_id=164238667 instance=ExtResource("4_xgxfi")]
 position = Vector2(2581, 404.00003)
 rotation = -6.2831855
@@ -333,6 +554,14 @@ detecOffsetX = -20.0
 ReturnToStart = true
 WaitTime = 1.0
 deathzoneL = true
+
+[node name="SlideG10" parent="SlideGround" unique_id=1570552405 instance=ExtResource("4_xgxfi")]
+position = Vector2(4651.9995, 31.000002)
+rotation = -6.2831855
+scale = Vector2(2.88, 10)
+XChange = 120.0
+YChange = 0.0
+detecOffsetX = -20.0
 
 [node name="SlideG7" parent="SlideGround" unique_id=1530069241 instance=ExtResource("4_xgxfi")]
 position = Vector2(3325, 30.000029)
@@ -346,12 +575,23 @@ ReturnToStart = true
 WaitTime = 1.0
 
 [node name="SlideG8" parent="SlideGround" unique_id=193830570 instance=ExtResource("4_xgxfi")]
-position = Vector2(3920, -448.99994)
+position = Vector2(3922.9998, -448.99997)
 rotation = -6.2831855
 scale = Vector2(4.84304, 20.017529)
 XChange = 0.0
 YChange = 0.0
 exploadable = true
+
+[node name="SlideG9" parent="SlideGround" unique_id=1927732115 instance=ExtResource("4_xgxfi")]
+position = Vector2(3913.9998, -449.00003)
+rotation = -6.2831855
+scale = Vector2(4.84304, 20.017529)
+XChange = 2200.0
+YChange = 0.0
+timeS = 8.8
+detecOffsetX = 65.0
+detecOffsetY = 35.0
+HiddenAtStart = true
 
 [node name="SlideG6" parent="SlideGround" unique_id=851739664 instance=ExtResource("4_xgxfi")]
 position = Vector2(2716, -214)
@@ -375,7 +615,7 @@ position = Vector2(1824, 212)
 position = Vector2(3641, -161)
 
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(4019, -145)
+position = Vector2(4020, -175)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)
@@ -392,6 +632,9 @@ HardRespawn = false
 [node name="RespawnPoint4" parent="PlayerStuff" unique_id=748254061 instance=ExtResource("7_rb0md")]
 position = Vector2(2339, 213)
 
+[node name="RespawnPoint5" parent="PlayerStuff" unique_id=1289991772 instance=ExtResource("7_rb0md")]
+position = Vector2(4019, -160)
+
 [node name="CameraMain" parent="." unique_id=1699442580 instance=ExtResource("7_5f3p6")]
 position = Vector2(576, 0)
 
@@ -399,3 +642,8 @@ position = Vector2(576, 0)
 visible = false
 offset = Vector2(288, 162)
 transform = Transform2D(1, 0, 0, 1, 288, 162)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1985907547]
+
+[node name="DeathCount" parent="UI" unique_id=478436201 instance=ExtResource("13_7r2dd")]
+position = Vector2(504, 25)

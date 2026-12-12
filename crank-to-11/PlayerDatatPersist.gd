@@ -7,12 +7,14 @@ signal noSmoo()
 signal yaSmoo()
 signal limit()
 signal limitreset()
+signal died()
 
 var LastCheckpoint: Vector2 = Vector2(44,228)
 var Dead: bool = false
 var HardReset: bool = true
 var Controls: bool = true
 var debugview: bool = false
+var DeathCounter: int = 0
 
 #Room Data
 var Pos: Vector2
@@ -36,10 +38,9 @@ func changeLevel() -> void:
 	else:
 		noSmoo.emit()
 		levelChanged()
-
+	lastlevel = CrankLevel
 
 func levelChanged() -> void:
-	lastlevel = CrankLevel
 	Controls = true
 
 func removeBomb() -> void:

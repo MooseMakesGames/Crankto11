@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal died()
+
 @onready var flipper: Node2D = $Flipper
 @onready var anim: AnimatedSprite2D = $Flipper/AnimatedSprite2D
 @onready var bomb: AnimatedSprite2D = $Flipper/Bomb
@@ -8,8 +10,8 @@ extends CharacterBody2D
 
 const bomb_scene:Resource = preload("res://Scenes/bomb.tscn")
 const blood_scene:Resource = preload("res://Scenes/bloodeffect.tscn")
-const SPEED = 130.0
-const JUMP_VELOCITY = -300.0
+const SPEED = 135.0
+const JUMP_VELOCITY = -320.0
 
 
 @export var HasBomb:bool = true
@@ -108,6 +110,8 @@ func RemoveBomb() -> void:
 	HasBomb = false
 
 func die() -> void:
+	PlayerDatatPersist.DeathCounter += 1
+	PlayerDatatPersist.died.emit()
 	var blood_instance:Node2D = blood_scene.instantiate()
 	blood_instance.global_position = global_position
 	get_parent().add_child(blood_instance)

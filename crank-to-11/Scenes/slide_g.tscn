@@ -40,15 +40,17 @@ script = ExtResource("4_b0sqs")
 texture = ExtResource("3_sift6")
 script = ExtResource("4_b0sqs")
 
-[node name="DeathZoneL" parent="." unique_id=1282278703 instance=ExtResource("5_b0sqs")]
+[node name="DeathZoneGroup" type="Node2D" parent="." unique_id=620049268]
+
+[node name="DeathZoneL" parent="DeathZoneGroup" unique_id=1282278703 instance=ExtResource("5_b0sqs")]
 position = Vector2(-16, -1.2621775e-29)
 scale = Vector2(0.2, 1.6)
 
-[node name="DeathZoneR" parent="." unique_id=1148596300 instance=ExtResource("5_b0sqs")]
+[node name="DeathZoneR" parent="DeathZoneGroup" unique_id=1148596300 instance=ExtResource("5_b0sqs")]
 position = Vector2(16, 1.5046328e-36)
 scale = Vector2(0.2, 1.6)
 
-[node name="DeathZoneU" parent="." unique_id=393938060 instance=ExtResource("5_b0sqs")]
+[node name="DeathZoneU" parent="DeathZoneGroup" unique_id=393938060 instance=ExtResource("5_b0sqs")]
 position = Vector2(0, -15)
 scale = Vector2(1.5, 0.2)
 

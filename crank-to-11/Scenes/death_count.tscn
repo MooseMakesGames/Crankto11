@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://drjdavn1vrrkr"]
+
+[ext_resource type="Script" uid="uid://cu7ryo6ih4yxo" path="res://Scenes/death_count.gd" id="1_3hj56"]
+[ext_resource type="Texture2D" uid="uid://bnm0xhl4xyces" path="res://Assets/skull1.png" id="1_wul76"]
+[ext_resource type="Texture2D" uid="uid://b2ab16gr3ebu8" path="res://Assets/skull2.png" id="2_slw0b"]
+[ext_resource type="Texture2D" uid="uid://d110cmtih4ems" path="res://Assets/skull3.png" id="3_3hj56"]
+[ext_resource type="Texture2D" uid="uid://blnb8k1k335fr" path="res://Assets/skull4.png" id="4_wocy4"]
+[ext_resource type="Texture2D" uid="uid://tt20ie70pi04" path="res://Assets/skull5.png" id="5_cokn2"]
+[ext_resource type="Texture2D" uid="uid://t6tgvbg6208e" path="res://Assets/skull6.png" id="6_0ejrc"]
+[ext_resource type="Texture2D" uid="uid://bkbdj1w3hynm" path="res://Assets/skull7.png" id="7_ur4um"]
+[ext_resource type="Texture2D" uid="uid://bk81pa8o5bjx5" path="res://Assets/skull8.png" id="8_dkr41"]
+[ext_resource type="Texture2D" uid="uid://wplm4xyjl8b5" path="res://Assets/skull.png" id="9_8bibr"]
+[ext_resource type="FontFile" uid="uid://buoovuea60e80" path="res://Assets/monogram-extended.ttf" id="10_slw0b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ykit"]
+atlas = ExtResource("1_wul76")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrbdt"]
+atlas = ExtResource("2_slw0b")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54ctk"]
+atlas = ExtResource("3_3hj56")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwqio"]
+atlas = ExtResource("4_wocy4")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noggu"]
+atlas = ExtResource("5_cokn2")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t46aw"]
+atlas = ExtResource("6_0ejrc")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6el0w"]
+atlas = ExtResource("7_ur4um")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psdew"]
+atlas = ExtResource("8_dkr41")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmh2b"]
+atlas = ExtResource("9_8bibr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nf0kp"]
+animations = [{
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_7ykit")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrbdt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54ctk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwqio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noggu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t46aw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6el0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psdew")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_qmh2b")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 18.0
+}]
+
+[node name="DeathCount" type="Node2D" unique_id=478436201]
+script = ExtResource("1_3hj56")
+
+[node name="Skull" type="AnimatedSprite2D" parent="." unique_id=632853688]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_nf0kp")
+frame = 8
+frame_progress = 1.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1699658080]
+offset_left = 20.0
+offset_top = -13.0
+offset_right = 60.0
+offset_bottom = 27.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("10_slw0b")
+theme_override_font_sizes/normal_font_size = 25
+text = "00"
+
+[connection signal="animation_finished" from="Skull" to="." method="_on_skull_animation_finished"]
