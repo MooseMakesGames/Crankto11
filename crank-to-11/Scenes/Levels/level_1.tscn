@@ -144,11 +144,10 @@ LimitUp = -10000000.0
 LimitDown = 364.0
 
 [node name="NextLevelZone8" parent="LevelEnds" unique_id=727985136 instance=ExtResource("2_iixi8")]
-position = Vector2(6679, -402)
+position = Vector2(6550, -400)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 8
-hasBomb = true
-CameraPosForRoom = Vector2(3340, -350)
+CameraPosForRoom = Vector2(6540, -530)
 LimitLeft = 2321.0
 LimitRight = 100000.0
 LimitUp = -10000000.0
@@ -161,7 +160,7 @@ CrlevelNum = 7
 CameraFollow = true
 CameraPosForRoom = Vector2(3986, -350)
 LimitLeft = 4002.0
-LimitRight = 100000.0
+LimitRight = 6679.0
 LimitUp = -10000000.0
 LimitDown = -20.0
 
@@ -575,7 +574,7 @@ ReturnToStart = true
 WaitTime = 1.0
 
 [node name="SlideG8" parent="SlideGround" unique_id=193830570 instance=ExtResource("4_xgxfi")]
-position = Vector2(3922.9998, -448.99997)
+position = Vector2(3916, -448.99997)
 rotation = -6.2831855
 scale = Vector2(4.84304, 20.017529)
 XChange = 0.0
@@ -615,7 +614,7 @@ position = Vector2(1824, 212)
 position = Vector2(3641, -161)
 
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(4020, -175)
+position = Vector2(6559, -328)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)
