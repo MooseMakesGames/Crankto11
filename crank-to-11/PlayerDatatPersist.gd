@@ -15,6 +15,7 @@ var HardReset: bool = true
 var Controls: bool = true
 var debugview: bool = false
 var DeathCounter: int = 0
+var grounded: bool = true
 
 #Room Data
 var Pos: Vector2

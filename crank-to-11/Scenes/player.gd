@@ -12,6 +12,7 @@ const bomb_scene:Resource = preload("res://Scenes/bomb.tscn")
 const blood_scene:Resource = preload("res://Scenes/bloodeffect.tscn")
 const SPEED = 135.0
 const JUMP_VELOCITY = -320.0
+const MaxFallSpeed = 255
 
 
 @export var HasBomb:bool = true
@@ -72,7 +73,12 @@ func animation_manager(dir) -> void:
 
 func movement(delta: float) -> void:
 	if not is_on_floor():
+		PlayerDatatPersist.grounded = false
 		velocity += get_gravity() * delta
+		if velocity.y >= MaxFallSpeed:
+			velocity.y = MaxFallSpeed
+	else:
+		PlayerDatatPersist.grounded = true
 		
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction and controls == true:
@@ -80,9 +86,10 @@ func movement(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and controls == true:
+	if Input.is_action_just_pressed("ui_accept") and controls == true:
 		if !HasBomb:
-			velocity.y = JUMP_VELOCITY
+			if is_on_floor():
+				velocity.y = JUMP_VELOCITY
 		elif HasBomb:
 			throwBomb()
 			

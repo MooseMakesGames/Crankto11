@@ -48,8 +48,15 @@ texture = ExtResource("1_4dpyx")
 [node name="Bg14" type="Sprite2D" parent="Backgrounds" unique_id=1995771843]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(7394, 19.000069)
-scale = Vector2(1.0121528, 5.265433)
+position = Vector2(7394, 1821.0002)
+scale = Vector2(1.0121528, 16.388891)
+texture = ExtResource("1_4dpyx")
+
+[node name="Bg15" type="Sprite2D" parent="Backgrounds" unique_id=660967815]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(7964.0005, 1798)
+scale = Vector2(1.0121528, 16.21605)
 texture = ExtResource("1_4dpyx")
 
 [node name="Bg5" type="Sprite2D" parent="Backgrounds" unique_id=756750760]
@@ -111,8 +118,8 @@ texture = ExtResource("1_4dpyx")
 [node name="Bg13" type="Sprite2D" parent="Backgrounds" unique_id=1799242710]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(6836, -91)
-scale = Vector2(1, 6.3148155)
+position = Vector2(6836, 1606.0001)
+scale = Vector2(1, 16.790125)
 texture = ExtResource("1_4dpyx")
 
 [node name="LevelEnds" type="Node" parent="." unique_id=960870999]
@@ -176,7 +183,7 @@ CrlevelNum = 11
 CameraFollow = true
 CameraPosForRoom = Vector2(7344, 0)
 LimitLeft = 7344.0
-LimitRight = 100000.0
+LimitRight = 8053.0
 LimitUp = -10000000.0
 LimitDown = 1000000.0
 
@@ -218,6 +225,10 @@ LimitDown = 364.0
 [node name="Explodable" parent="RegularGround" unique_id=1984129790 instance=ExtResource("3_hwvp3")]
 position = Vector2(1958.0001, 402.00003)
 scale = Vector2(2.8, 23.56)
+
+[node name="Explodable2" parent="RegularGround" unique_id=1034820942 instance=ExtResource("3_hwvp3")]
+position = Vector2(7673, 3017.0002)
+scale = Vector2(11.11999, 13.12)
 
 [node name="RegularG2" parent="RegularGround" unique_id=649722773 instance=ExtResource("1_tlcug")]
 position = Vector2(860.9999, 404)
@@ -295,9 +306,52 @@ scale = Vector2(19.59993, 10)
 position = Vector2(7192.0005, 465.00003)
 scale = Vector2(19.59993, 10)
 
+[node name="RegularG27" parent="RegularGround" unique_id=1534026002 instance=ExtResource("1_tlcug")]
+position = Vector2(7285, 3252.9998)
+rotation = 0.7853982
+scale = Vector2(19.59993, 10)
+
+[node name="RegularG29" parent="RegularGround" unique_id=619451695 instance=ExtResource("1_tlcug")]
+position = Vector2(7459.0005, 3522)
+rotation = 1.5707964
+scale = Vector2(10, 10)
+
+[node name="RegularG31" parent="RegularGround" unique_id=179856787 instance=ExtResource("1_tlcug")]
+position = Vector2(7654, 4312)
+rotation = 1.5707964
+scale = Vector2(10, 47.480007)
+
+[node name="RegularG32" parent="RegularGround" unique_id=1809487131 instance=ExtResource("1_tlcug")]
+position = Vector2(7309.0005, 4214)
+rotation = 3.1415927
+scale = Vector2(10, 47.480007)
+
+[node name="RegularG33" parent="RegularGround" unique_id=31539511 instance=ExtResource("1_tlcug")]
+position = Vector2(8017, 4229)
+rotation = 3.1415927
+scale = Vector2(10, 47.480007)
+
+[node name="RegularG30" parent="RegularGround" unique_id=608321090 instance=ExtResource("1_tlcug")]
+position = Vector2(7865.0005, 3523)
+rotation = 1.5707964
+scale = Vector2(10, 10)
+
+[node name="RegularG28" parent="RegularGround" unique_id=1981954495 instance=ExtResource("1_tlcug")]
+position = Vector2(8039.0015, 3253.9995)
+rotation = 2.3561945
+scale = Vector2(19.59993, 10)
+
+[node name="RegularG26" parent="RegularGround" unique_id=739726555 instance=ExtResource("1_tlcug")]
+position = Vector2(7674, 2061)
+scale = Vector2(2, 1)
+
 [node name="RegularG24" parent="RegularGround" unique_id=236512236 instance=ExtResource("1_tlcug")]
-position = Vector2(7937.0005, 465.00003)
-scale = Vector2(10.559929, 10)
+position = Vector2(7994.0005, 1904.9999)
+scale = Vector2(10, 100)
+
+[node name="RegularG25" parent="RegularGround" unique_id=2091299222 instance=ExtResource("1_tlcug")]
+position = Vector2(7346.0005, 1905)
+scale = Vector2(10, 100)
 
 [node name="RegularG16" parent="RegularGround" unique_id=549862082 instance=ExtResource("1_tlcug")]
 visible = false
@@ -590,6 +644,216 @@ detecOffsetY = 20.0
 WaitTime = 0.5
 deathzoneU = true
 
+[node name="SlideG24" parent="SlideGround" unique_id=1151394938 instance=ExtResource("4_xgxfi")]
+position = Vector2(8080.0005, 713.00006)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG37" parent="SlideGround" unique_id=257008777 instance=ExtResource("4_xgxfi")]
+position = Vector2(8051, 1743)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -160.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG39" parent="SlideGround" unique_id=1417871176 instance=ExtResource("4_xgxfi")]
+position = Vector2(8007, 2024.0001)
+rotation = 4.712389
+scale = Vector2(10, 8.28002)
+XChange = -180.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetY = 10.0
+ReturnToStart = true
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG25" parent="SlideGround" unique_id=1103868332 instance=ExtResource("4_xgxfi")]
+position = Vector2(8038.0005, 752.99994)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG26" parent="SlideGround" unique_id=1030650178 instance=ExtResource("4_xgxfi")]
+position = Vector2(7999.0005, 793.99994)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG27" parent="SlideGround" unique_id=282524212 instance=ExtResource("4_xgxfi")]
+position = Vector2(7966.0005, 835.99994)
+rotation = 4.712389
+scale = Vector2(1.36, 8.28002)
+XChange = -220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = 50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneR = true
+
+[node name="SlideG33" parent="SlideGround" unique_id=1896459360 instance=ExtResource("4_xgxfi")]
+position = Vector2(7531, 1411)
+rotation = 9.424778
+scale = Vector2(2, 2)
+XChange = 0.0
+YChange = 200.0
+DetectZoneXScale = 1.1
+DetectZoneYScale = 1.1
+timeS = 0.6
+detecOffsetY = -30.0
+WaitTime = 0.5
+deathzoneU = true
+HiddenAtStart = true
+
+[node name="SlideG34" parent="SlideGround" unique_id=1063363627 instance=ExtResource("4_xgxfi")]
+position = Vector2(7624, 1446)
+rotation = 9.424778
+scale = Vector2(2, 2)
+XChange = 0.0
+YChange = 200.0
+DetectZoneXScale = 1.1
+DetectZoneYScale = 1.1
+timeS = 0.6
+detecOffsetY = -30.0
+WaitTime = 0.5
+deathzoneU = true
+HiddenAtStart = true
+
+[node name="SlideG28" parent="SlideGround" unique_id=1653762523 instance=ExtResource("4_xgxfi")]
+position = Vector2(7263, 1049)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 220.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = -50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG36" parent="SlideGround" unique_id=1296389367 instance=ExtResource("4_xgxfi")]
+position = Vector2(7302, 1745.9999)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 180.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetX = -50.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG38" parent="SlideGround" unique_id=347312333 instance=ExtResource("4_xgxfi")]
+position = Vector2(7336, 2022.9998)
+rotation = 7.853982
+scale = Vector2(10, 8.28002)
+XChange = 180.0
+YChange = 0.0
+DetectZoneXScale = 1.1
+timeS = 0.2
+detecOffsetY = -10.0
+ReturnToStart = true
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG29" parent="SlideGround" unique_id=1985782434 instance=ExtResource("4_xgxfi")]
+position = Vector2(7370, 1367)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 335.0
+YChange = 0.0
+DetectZoneXScale = 1.2
+DetectZoneYScale = 2.0
+detecOffsetX = -60.0
+detecOffsetY = 40.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG32" parent="SlideGround" unique_id=731895036 instance=ExtResource("4_xgxfi")]
+position = Vector2(7370, 1325)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 335.0
+YChange = 0.0
+DetectZoneXScale = 1.2
+DetectZoneYScale = 2.0
+detecOffsetX = -60.0
+detecOffsetY = 40.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG30" parent="SlideGround" unique_id=708661518 instance=ExtResource("4_xgxfi")]
+position = Vector2(7370, 1408)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 335.0
+YChange = 0.0
+DetectZoneXScale = 1.2
+DetectZoneYScale = 2.0
+detecOffsetX = -60.0
+detecOffsetY = 40.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG31" parent="SlideGround" unique_id=1986020146 instance=ExtResource("4_xgxfi")]
+position = Vector2(7370, 1450)
+rotation = 7.853982
+scale = Vector2(1.36, 8.28002)
+XChange = 335.0
+YChange = 0.0
+DetectZoneXScale = 1.2
+DetectZoneYScale = 2.0
+detecOffsetX = -60.0
+detecOffsetY = 40.0
+WaitTime = 0.5
+deathzoneU = true
+deathzoneL = true
+
+[node name="SlideG35" parent="SlideGround" unique_id=633994659 instance=ExtResource("4_xgxfi")]
+position = Vector2(7673, 2826)
+rotation = 7.853982
+scale = Vector2(1.36, 11.48002)
+XChange = 0.0
+YChange = 0.0
+deathzoneL = true
+exploadable = true
+
 [node name="SlideG16" parent="SlideGround" unique_id=813219313 instance=ExtResource("4_xgxfi")]
 position = Vector2(6136, -184)
 rotation = 4.712389
@@ -747,12 +1011,11 @@ detecOffsetY = 35.0
 HiddenAtStart = true
 
 [node name="SlideG23" parent="SlideGround" unique_id=1008324762 instance=ExtResource("4_xgxfi")]
-position = Vector2(7692.001, -405)
+position = Vector2(7696, -387.00003)
 rotation = -3.1415927
 scale = Vector2(30, 20)
 XChange = 0.0
 YChange = 2000.0
-DetectZoneXScale = 1.2
 timeS = 8.8
 deathzoneU = true
 HiddenAtStart = true
@@ -778,8 +1041,19 @@ position = Vector2(1824, 212)
 [node name="BombDispenser2" parent="PlayerStuff" unique_id=1422811771 instance=ExtResource("9_afv7b")]
 position = Vector2(3641, -161)
 
+[node name="BombDispenser3" parent="PlayerStuff" unique_id=594643371 instance=ExtResource("9_afv7b")]
+position = Vector2(7537, 1782)
+rotation = 1.5707964
+
+[node name="BombDispenser5" parent="PlayerStuff" unique_id=444928757 instance=ExtResource("9_afv7b")]
+position = Vector2(7673, 2013)
+
+[node name="BombDispenser4" parent="PlayerStuff" unique_id=1057732378 instance=ExtResource("9_afv7b")]
+position = Vector2(7802, 1783)
+rotation = -1.5707964
+
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(6627, 290)
+position = Vector2(7367, 286)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)
@@ -804,7 +1078,7 @@ position = Vector2(6773, -324)
 HardRespawn = false
 
 [node name="RespawnPoint9" parent="PlayerStuff" unique_id=1650459873 instance=ExtResource("7_rb0md")]
-position = Vector2(7372, 273)
+position = Vector2(7370, 274)
 
 [node name="RespawnPoint8" parent="PlayerStuff" unique_id=652416332 instance=ExtResource("7_rb0md")]
 position = Vector2(6632, 273)

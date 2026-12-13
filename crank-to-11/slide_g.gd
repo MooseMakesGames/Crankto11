@@ -17,6 +17,8 @@ var targetPos:Vector2
 @export var YChange:float = 100
 ## 1 for base size, 2 for slight overlap, 1.6 to match block width exactly
 @export var DetectZoneXScale:float = 1
+## 1 for base size
+@export var DetectZoneYScale:float = 1
 ## Time in seconds to complete the motion, also will be used as time to return to start if active
 @export var timeS:float = 0.1
 ## Offset of detection zone left or right + = right - = left
@@ -60,6 +62,7 @@ func _ready() -> void:
 	targetPos.x = position.x+XChange
 	targetPos.y = position.y+YChange
 	collision_shape_2d.scale.x = DetectZoneXScale
+	collision_shape_2d.scale.y = DetectZoneYScale
 	collision_shape_2d.position.x = detecOffsetX
 	collision_shape_2d.position.y = detecOffsetY - 46.5
 	ogpos = position

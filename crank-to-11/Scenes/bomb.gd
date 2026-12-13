@@ -7,7 +7,10 @@ var lifetime = 1
 
 
 func _ready() -> void:
-	apply_impulse(Vector2(dir*300,-300),Vector2(0,0))
+	if PlayerDatatPersist.grounded == true:
+		apply_impulse(Vector2(dir*300,-300),Vector2(0,0))
+	else:
+		apply_impulse(Vector2(0,500),Vector2(0,0))
 	pass 
 
 
