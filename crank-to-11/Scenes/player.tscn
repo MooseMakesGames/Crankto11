@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cyilx17vuoa0v" path="res://Assets/Player-Sheet.png" id="2_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://drtip1vrmwwwt" path="res://Assets/bomb1.png" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://boty4bavvacaq" path="res://Assets/bomb2.png" id="4_fkybt"]
+[ext_resource type="AudioStream" uid="uid://dbf7lo2lth8n6" path="res://Assets/SFX/hitHurt.wav" id="5_fkybt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vgqql"]
 height = 25.0
@@ -221,6 +222,12 @@ animations = [{
 "speed": 16.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u8eom"]
+playback_mode = 1
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("5_fkybt")
+
 [node name="Player" type="CharacterBody2D" unique_id=1413816207]
 collision_layer = 11
 script = ExtResource("1_cvnsp")
@@ -248,5 +255,8 @@ sprite_frames = SubResource("SpriteFrames_u8eom")
 animation = &"Run"
 frame = 7
 frame_progress = 0.36626717
+
+[node name="Die_audioStream" type="AudioStreamPlayer2D" parent="." unique_id=904142675]
+stream = SubResource("AudioStreamRandomizer_u8eom")
 
 [connection signal="animation_finished" from="Flipper/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

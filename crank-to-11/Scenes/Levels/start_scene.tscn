@@ -84,6 +84,7 @@ offset_left = 79.0
 offset_top = -398.0
 offset_right = 223.0
 offset_bottom = -382.0
+tooltip_text = "This one works on Placebo effect"
 
 [node name="TextBox" parent="UI" unique_id=655161147 instance=ExtResource("9_c7lay")]
 offset_left = 227.0

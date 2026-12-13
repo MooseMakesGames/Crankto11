@@ -18,6 +18,8 @@ func _ready() -> void:
 	add_child(Bg_Music_node_B)
 
 func _process(delta: float) -> void:
+	VolumeA = (PlayerDatatPersist.MusicVolume/100)
+	VolumeB = (PlayerDatatPersist.MusicVolume/100)
 	Bg_Music_node_A.volume_linear = VolumeA
 	Bg_Music_node_B.volume_linear = VolumeB
 

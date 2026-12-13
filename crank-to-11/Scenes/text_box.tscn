@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://buoovuea60e80" path="res://Assets/monogram-extended.ttf" id="1_0kxgl"]
 [ext_resource type="Script" uid="uid://bb1rpavmb18n8" path="res://Scenes/text_box.gd" id="1_8gqem"]
 [ext_resource type="FontFile" uid="uid://cwimj3vc58kmq" path="res://Assets/monogram-extended-italic.ttf" id="2_ot2p7"]
+[ext_resource type="AudioStream" uid="uid://d2s6trjtyit4o" path="res://Assets/SFX/click.wav" id="4_w6krc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_puhwe"]
 size = Vector2(27, 133)
@@ -24,6 +25,9 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=292590234]
 position = Vector2(13.5, 66.5)
 shape = SubResource("RectangleShape2D_puhwe")
+
+[node name="Clicker" type="AudioStreamPlayer2D" parent="." unique_id=980798536]
+stream = ExtResource("4_w6krc")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

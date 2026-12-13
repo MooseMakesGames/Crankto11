@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://lpa6ochnc0iw" path="res://Scenes/bomb.gd" id="1_2fiif"]
 [ext_resource type="Texture2D" uid="uid://drtip1vrmwwwt" path="res://Assets/bomb1.png" id="1_kdyat"]
 [ext_resource type="Texture2D" uid="uid://boty4bavvacaq" path="res://Assets/bomb2.png" id="2_2fiif"]
+[ext_resource type="AudioStream" uid="uid://rhupleem5p23" path="res://Assets/SFX/explosion.wav" id="4_60xmw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60xmw"]
 atlas = ExtResource("1_kdyat")
@@ -51,4 +52,9 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=1769219423]
 shape = SubResource("CircleShape2D_u8eom")
 
+[node name="explodeStream" type="AudioStreamPlayer2D" parent="." unique_id=834320131]
+stream = ExtResource("4_60xmw")
+volume_db = 2.0
+
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
+[connection signal="finished" from="explodeStream" to="." method="_on_explode_stream_finished"]

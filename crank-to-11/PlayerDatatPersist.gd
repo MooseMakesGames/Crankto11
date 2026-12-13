@@ -8,8 +8,9 @@ signal yaSmoo()
 signal limit()
 signal limitreset()
 signal died()
+signal boomb(intensity:int, time:float)
 
-var MusicVolume = 30
+var MusicVolume:float = 20.0
 var SFXVolume = 100
 var LastCheckpoint: Vector2 = Vector2(44,228)
 var Dead: bool = false

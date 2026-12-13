@@ -6,6 +6,7 @@ signal died()
 @onready var anim: AnimatedSprite2D = $Flipper/AnimatedSprite2D
 @onready var bomb: AnimatedSprite2D = $Flipper/Bomb
 @onready var throw_p: Node2D = $Flipper/ThrowP
+@onready var die_audio_stream: AudioStreamPlayer2D = $Die_audioStream
 
 
 const bomb_scene:Resource = preload("res://Scenes/bomb.tscn")
@@ -113,6 +114,7 @@ func RemoveBomb() -> void:
 	HasBomb = false
 
 func die() -> void:
+	die_audio_stream.play()
 	PlayerDatatPersist.DeathCounter += 1
 	PlayerDatatPersist.died.emit()
 	var blood_instance:Node2D = blood_scene.instantiate()
