@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="CrankTo11"
-run/main_scene="uid://58fkt3bmlm3p"
+run/main_scene="uid://dxs5m3ehqiknx"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 PlayerDatatPersist="*uid://dhnuaes1r31aj"
+MusicManager="*uid://ddcfved2hswpy"
 
 [display]
 

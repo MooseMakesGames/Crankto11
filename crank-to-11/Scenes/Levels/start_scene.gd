@@ -22,9 +22,9 @@ func _process(delta: float) -> void:
 	PlayerDatatPersist.MusicVolume = music_s.value
 	PlayerDatatPersist.SFXVolume = sfxs.value
 	if tester:
-		PlayerDatatPersist.debugview = false
-	else:
 		PlayerDatatPersist.debugview = true
+	else:
+		PlayerDatatPersist.debugview = false
 
 
 func _SB() -> void:

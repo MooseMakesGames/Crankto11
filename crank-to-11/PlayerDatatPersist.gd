@@ -9,7 +9,7 @@ signal limit()
 signal limitreset()
 signal died()
 
-var MusicVolume = 100
+var MusicVolume = 30
 var SFXVolume = 100
 var LastCheckpoint: Vector2 = Vector2(44,228)
 var Dead: bool = false
@@ -41,6 +41,10 @@ func changeLevel() -> void:
 	else:
 		noSmoo.emit()
 		levelChanged()
+	if CrankLevel == 7 or CrankLevel == 11:
+		MusicManager.Dynamic()
+	else:
+		MusicManager.Chill()
 	lastlevel = CrankLevel
 
 func levelChanged() -> void:

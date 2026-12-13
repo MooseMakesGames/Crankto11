@@ -1053,7 +1053,7 @@ position = Vector2(7802, 1783)
 rotation = -1.5707964
 
 [node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
-position = Vector2(33, 229)
+position = Vector2(4015, -160)
 
 [node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)

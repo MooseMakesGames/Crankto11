@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cn2gerepw7duv"
+path="res://.godot/imported/Clement Panchout _ The Sicko Gecko.ogg-a796fbdcf560d93536f3ab659c3173c1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Clement Panchout _ The Sicko Gecko.ogg"
+dest_files=["res://.godot/imported/Clement Panchout _ The Sicko Gecko.ogg-a796fbdcf560d93536f3ab659c3173c1.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
