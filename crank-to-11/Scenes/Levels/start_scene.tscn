@@ -32,82 +32,107 @@ texture = ExtResource("2_etpau")
 
 [node name="Start" type="Sprite2D" parent="UI" unique_id=699650865]
 texture_filter = 1
-position = Vector2(173, 42)
+position = Vector2(170, 40)
 texture = ExtResource("4_omqhn")
 
 [node name="SB" type="Button" parent="UI/Start" unique_id=1054025853]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
 offset_left = -65.0
 offset_top = -17.0
 offset_right = 69.0
 offset_bottom = 12.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Options" type="Sprite2D" parent="UI" unique_id=1633326506]
 texture_filter = 1
-position = Vector2(181, 79)
+position = Vector2(178, 77)
 texture = ExtResource("5_147s6")
 
 [node name="OB" type="Button" parent="UI/Options" unique_id=1828682690]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
 offset_left = -84.0
 offset_top = -16.0
 offset_right = 86.0
 offset_bottom = 13.0
+metadata/_edit_use_anchors_ = true
 
 [node name="QUIt" type="Sprite2D" parent="UI" unique_id=1667240954]
 texture_filter = 1
-position = Vector2(137, 114)
+position = Vector2(134, 112)
 texture = ExtResource("6_ybn4m")
 
 [node name="QB" type="Button" parent="UI/QUIt" unique_id=275333425]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
 offset_left = -45.0
 offset_top = -17.0
 offset_right = 54.0
 offset_bottom = 12.0
+metadata/_edit_use_anchors_ = true
 
 [node name="MusicS" type="HSlider" parent="UI" unique_id=1168555858]
-offset_left = 131.0
-offset_top = -104.0
-offset_right = 275.0
-offset_bottom = -88.0
+offset_left = 79.0
+offset_top = -370.0
+offset_right = 223.0
+offset_bottom = -354.0
 tooltip_text = "MUSIC LEVEL"
 
 [node name="SFXS" type="HSlider" parent="UI" unique_id=2138401668]
-offset_left = 131.0
-offset_top = -131.0
-offset_right = 275.0
-offset_bottom = -115.0
+offset_left = 79.0
+offset_top = -398.0
+offset_right = 223.0
+offset_bottom = -382.0
 
 [node name="TextBox" parent="UI" unique_id=655161147 instance=ExtResource("9_c7lay")]
-offset_left = 279.0
-offset_top = -104.0
-offset_right = 387.0
-offset_bottom = -62.0
+offset_left = 227.0
+offset_top = -370.0
+offset_right = 335.0
+offset_bottom = -328.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "MUSIC SOUND LEVEL"
 ShowOnEnter = false
 
 [node name="TextBox2" parent="UI" unique_id=49856356 instance=ExtResource("9_c7lay")]
-offset_left = 279.0
-offset_top = -130.0
-offset_right = 387.0
-offset_bottom = -88.0
+offset_left = 227.0
+offset_top = -396.0
+offset_right = 335.0
+offset_bottom = -354.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "SFX SOUND LEVEL"
 ShowOnEnter = false
 
 [node name="TextBox3" parent="UI" unique_id=363172234 instance=ExtResource("9_c7lay")]
-offset_left = 188.0
-offset_top = -62.0
-offset_right = 443.0
-offset_bottom = -20.0
+offset_left = 118.0
+offset_top = -328.0
+offset_right = 285.0
+offset_bottom = -286.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "ASSIST MODE reveals some trap locations"
 ShowOnEnter = false
 
 [node name="AssistCheck" type="CheckButton" parent="UI" unique_id=1041922577]
-offset_left = 131.0
-offset_top = -68.0
-offset_right = 175.0
-offset_bottom = -37.0
+offset_left = 76.0
+offset_top = -336.0
+offset_right = 120.0
+offset_bottom = -305.0
 tooltip_text = "Totally not my debug mode"
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("8_pft5p")
+
+[node name="Returner" type="Button" parent="UI" unique_id=1448552362]
+offset_left = 100.0
+offset_top = -299.0
+offset_right = 169.0
+offset_bottom = -269.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_pft5p")
+theme_override_font_sizes/font_size = 27
+text = "RETURN"
+
+[connection signal="pressed" from="UI/Start/SB" to="." method="_SB"]
+[connection signal="pressed" from="UI/Options/OB" to="." method="_OB"]
+[connection signal="pressed" from="UI/QUIt/QB" to="." method="_QB"]
+[connection signal="pressed" from="UI/AssistCheck" to="." method="_ASSP"]
+[connection signal="pressed" from="UI/Returner" to="." method="_on_returner_pressed"]

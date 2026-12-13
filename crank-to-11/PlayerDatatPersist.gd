@@ -9,8 +9,8 @@ signal limit()
 signal limitreset()
 signal died()
 
-var MusicVolume
-var SFXVolume
+var MusicVolume = 100
+var SFXVolume = 100
 var LastCheckpoint: Vector2 = Vector2(44,228)
 var Dead: bool = false
 var HardReset: bool = true
