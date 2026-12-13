@@ -29,10 +29,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	PlayerDatatPersist.Pos = global_position
 	controls = PlayerDatatPersist.Controls
-	##Debug mode to be removed before publishing.
-	if Input.is_action_just_pressed("ui_up"):
-		PlayerDatatPersist.debugview = not PlayerDatatPersist.debugview
-	##End of Debug Mode
 	if is_inside_tree():
 		
 		if HasBomb == true:

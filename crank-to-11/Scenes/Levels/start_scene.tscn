@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dxs5m3ehqiknx"]
+
+[ext_resource type="Texture2D" uid="uid://1xnx4l8aj63s" path="res://Assets/CoverBG.png" id="1_cktc3"]
+[ext_resource type="Texture2D" uid="uid://dvaej0bm2b50m" path="res://Assets/red.png" id="1_etpau"]
+[ext_resource type="Script" uid="uid://xmwhq3et21hb" path="res://Scenes/Levels/start_scene.gd" id="1_ybn4m"]
+[ext_resource type="Texture2D" uid="uid://0bbxi1uxu1dn" path="res://Assets/CoverFG.png" id="2_etpau"]
+[ext_resource type="Texture2D" uid="uid://blprn1a5yjtjo" path="res://Assets/StartOpQUi1.png" id="4_omqhn"]
+[ext_resource type="Texture2D" uid="uid://dem8wmspxyit" path="res://Assets/StartOpQUi2.png" id="5_147s6"]
+[ext_resource type="Texture2D" uid="uid://dh3vu7t4meixl" path="res://Assets/StartOpQUi3.png" id="6_ybn4m"]
+[ext_resource type="FontFile" uid="uid://buoovuea60e80" path="res://Assets/monogram-extended.ttf" id="8_pft5p"]
+[ext_resource type="PackedScene" uid="uid://b3q7ip2ms3yo7" path="res://Scenes/text_box.tscn" id="9_c7lay"]
+
+[node name="StartScene" type="Node2D" unique_id=19288889]
+script = ExtResource("1_ybn4m")
+
+[node name="BBG" type="Sprite2D" parent="." unique_id=1965463211]
+position = Vector2(288.49997, 160.50005)
+scale = Vector2(19.468748, 25.781254)
+texture = ExtResource("1_etpau")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=363900730]
+texture_filter = 1
+position = Vector2(288, 162)
+texture = ExtResource("1_cktc3")
+
+[node name="FG" type="Sprite2D" parent="." unique_id=1091410132]
+texture_filter = 1
+position = Vector2(288, 162)
+texture = ExtResource("2_etpau")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1579938721]
+
+[node name="Start" type="Sprite2D" parent="UI" unique_id=699650865]
+texture_filter = 1
+position = Vector2(173, 42)
+texture = ExtResource("4_omqhn")
+
+[node name="SB" type="Button" parent="UI/Start" unique_id=1054025853]
+offset_left = -65.0
+offset_top = -17.0
+offset_right = 69.0
+offset_bottom = 12.0
+
+[node name="Options" type="Sprite2D" parent="UI" unique_id=1633326506]
+texture_filter = 1
+position = Vector2(181, 79)
+texture = ExtResource("5_147s6")
+
+[node name="OB" type="Button" parent="UI/Options" unique_id=1828682690]
+offset_left = -84.0
+offset_top = -16.0
+offset_right = 86.0
+offset_bottom = 13.0
+
+[node name="QUIt" type="Sprite2D" parent="UI" unique_id=1667240954]
+texture_filter = 1
+position = Vector2(137, 114)
+texture = ExtResource("6_ybn4m")
+
+[node name="QB" type="Button" parent="UI/QUIt" unique_id=275333425]
+offset_left = -45.0
+offset_top = -17.0
+offset_right = 54.0
+offset_bottom = 12.0
+
+[node name="MusicS" type="HSlider" parent="UI" unique_id=1168555858]
+offset_left = 131.0
+offset_top = -104.0
+offset_right = 275.0
+offset_bottom = -88.0
+tooltip_text = "MUSIC LEVEL"
+
+[node name="SFXS" type="HSlider" parent="UI" unique_id=2138401668]
+offset_left = 131.0
+offset_top = -131.0
+offset_right = 275.0
+offset_bottom = -115.0
+
+[node name="TextBox" parent="UI" unique_id=655161147 instance=ExtResource("9_c7lay")]
+offset_left = 279.0
+offset_top = -104.0
+offset_right = 387.0
+offset_bottom = -62.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "MUSIC SOUND LEVEL"
+ShowOnEnter = false
+
+[node name="TextBox2" parent="UI" unique_id=49856356 instance=ExtResource("9_c7lay")]
+offset_left = 279.0
+offset_top = -130.0
+offset_right = 387.0
+offset_bottom = -88.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "SFX SOUND LEVEL"
+ShowOnEnter = false
+
+[node name="TextBox3" parent="UI" unique_id=363172234 instance=ExtResource("9_c7lay")]
+offset_left = 188.0
+offset_top = -62.0
+offset_right = 443.0
+offset_bottom = -20.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "ASSIST MODE reveals some trap locations"
+ShowOnEnter = false
+
+[node name="AssistCheck" type="CheckButton" parent="UI" unique_id=1041922577]
+offset_left = 131.0
+offset_top = -68.0
+offset_right = 175.0
+offset_bottom = -37.0
+tooltip_text = "Totally not my debug mode"
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_pft5p")
