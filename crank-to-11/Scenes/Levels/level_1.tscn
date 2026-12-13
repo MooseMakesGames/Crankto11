@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://pfvwdr6l1l06" path="res://Scenes/camera_main.tscn" id="7_5f3p6"]
 [ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="7_rb0md"]
 [ext_resource type="Texture2D" uid="uid://dju4bqy6h13d7" path="res://Assets/miniTut.png" id="8_irw6p"]
+[ext_resource type="Texture2D" uid="uid://dwe5i5loycedl" path="res://Assets/safe.png" id="9_31phq"]
 [ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="9_afv7b"]
 [ext_resource type="PackedScene" uid="uid://drjdavn1vrrkr" path="res://Scenes/death_count.tscn" id="13_7r2dd"]
 [ext_resource type="Texture2D" uid="uid://ck0grj26tynkr" path="res://Assets/ground2.png" id="14_tjl6l"]
@@ -580,9 +581,20 @@ offset_bottom = 189.0
 text = "Grab a [i]Bomb[/i] here and blow up that blockade. Grab One more before you jump across
         \\/"
 
+[node name="TextBox19" parent="Pausable/Text" unique_id=789639653 instance=ExtResource("4_jv26f")]
+offset_left = 7647.0
+offset_top = 4042.0
+offset_right = 7789.0
+offset_bottom = 4114.0
+text = "For Real this time, thats it. Thanks for playing :D"
+
 [node name="Sprite2D" type="Sprite2D" parent="Pausable/Text" unique_id=1639064295]
 position = Vector2(209, 334)
 texture = ExtResource("8_irw6p")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Pausable/Text" unique_id=668180995]
+position = Vector2(7662, 4124)
+texture = ExtResource("9_31phq")
 
 [node name="SlideGround" type="Node" parent="Pausable" unique_id=220890145]
 

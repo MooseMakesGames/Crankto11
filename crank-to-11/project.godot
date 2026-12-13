@@ -13,7 +13,10 @@ config_version=5
 config/name="CrankTo11"
 run/main_scene="uid://dxs5m3ehqiknx"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.13220382, 0.14084172, 0.1651175, 1)
+boot_splash/image="uid://cqbywhub2mawk"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=10
 
 [autoload]
 
