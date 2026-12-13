@@ -8,6 +8,11 @@ extends Node2D
 @onready var ui: CanvasLayer = $UI
 @onready var returner: Button = $UI/Returner
 
+@onready var fg: Sprite2D = $FG
+
+var moose:Vector2
+var Nx:float
+var Ny:float
 
 var tester:bool = false
 
@@ -25,6 +30,10 @@ func _process(delta: float) -> void:
 		PlayerDatatPersist.debugview = true
 	else:
 		PlayerDatatPersist.debugview = false
+	moose = get_global_mouse_position()
+	Nx = (moose.x - 288.0)/576.0
+	Ny = (moose.y - 162)/324
+	fg.offset = Vector2(Nx,Ny)*(-2)
 
 
 func _SB() -> void:

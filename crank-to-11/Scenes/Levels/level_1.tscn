@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://58fkt3bmlm3p"]
 
 [ext_resource type="Texture2D" uid="uid://dbnl61tujyeck" path="res://Assets/bg2.png" id="1_4dpyx"]
+[ext_resource type="Script" uid="uid://ddsncs3njar6b" path="res://Scenes/Levels/level_1Control.gd" id="1_3628d"]
 [ext_resource type="PackedScene" uid="uid://c3fp10dkh5lmt" path="res://Scenes/regular_g.tscn" id="1_tlcug"]
 [ext_resource type="PackedScene" uid="uid://4c7u8ct60e0f" path="res://Scenes/next_level_zone.tscn" id="2_iixi8"]
 [ext_resource type="PackedScene" uid="uid://x8ck577f38m" path="res://Scenes/explodable.tscn" id="3_hwvp3"]
@@ -11,143 +12,151 @@
 [ext_resource type="PackedScene" uid="uid://dnxrvh45taigd" path="res://Scenes/crank_ui.tscn" id="5_cyadu"]
 [ext_resource type="PackedScene" uid="uid://pfvwdr6l1l06" path="res://Scenes/camera_main.tscn" id="7_5f3p6"]
 [ext_resource type="PackedScene" uid="uid://uehyxg106cx0" path="res://Scenes/respawn_point.tscn" id="7_rb0md"]
+[ext_resource type="Texture2D" uid="uid://dju4bqy6h13d7" path="res://Assets/miniTut.png" id="8_irw6p"]
 [ext_resource type="PackedScene" uid="uid://bxeamfafgaun4" path="res://Scenes/bomb_dispenser.tscn" id="9_afv7b"]
 [ext_resource type="PackedScene" uid="uid://drjdavn1vrrkr" path="res://Scenes/death_count.tscn" id="13_7r2dd"]
+[ext_resource type="Texture2D" uid="uid://ck0grj26tynkr" path="res://Assets/ground2.png" id="14_tjl6l"]
+[ext_resource type="FontFile" uid="uid://buoovuea60e80" path="res://Assets/monogram-extended.ttf" id="15_3628d"]
 
 [node name="Level1" type="Node2D" unique_id=1776660740]
+process_mode = 3
+script = ExtResource("1_3628d")
 
-[node name="Backgrounds" type="Node" parent="." unique_id=1354890739]
+[node name="Pausable" type="Node" parent="." unique_id=1188638442]
+process_mode = 1
 
-[node name="Bg" type="Sprite2D" parent="Backgrounds" unique_id=707350202]
+[node name="Backgrounds" type="Node" parent="Pausable" unique_id=1354890739]
+
+[node name="Bg" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=707350202]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(288, 175)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg2" type="Sprite2D" parent="Backgrounds" unique_id=2031636717]
+[node name="Bg2" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=2031636717]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(861.5, 141)
 scale = Vector2(1.0121528, 1)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg3" type="Sprite2D" parent="Backgrounds" unique_id=1076024645]
+[node name="Bg3" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1076024645]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(1443, 161)
 scale = Vector2(1.0121528, 1)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg4" type="Sprite2D" parent="Backgrounds" unique_id=1514613138]
+[node name="Bg4" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1514613138]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(2023.9999, 245.99998)
 scale = Vector2(1.0121528, 2)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg14" type="Sprite2D" parent="Backgrounds" unique_id=1995771843]
+[node name="Bg14" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1995771843]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(7394, 1821.0002)
 scale = Vector2(1.0121528, 16.388891)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg15" type="Sprite2D" parent="Backgrounds" unique_id=660967815]
+[node name="Bg15" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=660967815]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(7964.0005, 1798)
 scale = Vector2(1.0121528, 16.21605)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg5" type="Sprite2D" parent="Backgrounds" unique_id=756750760]
+[node name="Bg5" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=756750760]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(2606, -270.99994)
 scale = Vector2(1.0121528, 5.2037034)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg6" type="Sprite2D" parent="Backgrounds" unique_id=1729270040]
+[node name="Bg6" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1729270040]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(3186, -252.74998)
 scale = Vector2(1.0121528, 5.118827)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg7" type="Sprite2D" parent="Backgrounds" unique_id=1945865018]
+[node name="Bg7" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1945865018]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(3769, -261.74994)
 scale = Vector2(1.0121528, 5.1743827)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg8" type="Sprite2D" parent="Backgrounds" unique_id=540894689]
+[node name="Bg8" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=540894689]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(4293, -254)
 scale = Vector2(1, 5)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg9" type="Sprite2D" parent="Backgrounds" unique_id=1755501337]
+[node name="Bg9" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1755501337]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(4852, -271)
 scale = Vector2(1, 5)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg10" type="Sprite2D" parent="Backgrounds" unique_id=1331823794]
+[node name="Bg10" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1331823794]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(5383, -269)
 scale = Vector2(1, 5)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg11" type="Sprite2D" parent="Backgrounds" unique_id=534461316]
+[node name="Bg11" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=534461316]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(5942, -286)
 scale = Vector2(1, 5)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg12" type="Sprite2D" parent="Backgrounds" unique_id=1412393386]
+[node name="Bg12" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1412393386]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(6342, -73.49997)
 scale = Vector2(1, 6.3611116)
 texture = ExtResource("1_4dpyx")
 
-[node name="Bg13" type="Sprite2D" parent="Backgrounds" unique_id=1799242710]
+[node name="Bg13" type="Sprite2D" parent="Pausable/Backgrounds" unique_id=1799242710]
 texture_filter = 1
 texture_repeat = 2
 position = Vector2(6836, 1606.0001)
 scale = Vector2(1, 16.790125)
 texture = ExtResource("1_4dpyx")
 
-[node name="LevelEnds" type="Node" parent="." unique_id=960870999]
+[node name="LevelEnds" type="Node" parent="Pausable" unique_id=960870999]
 
-[node name="NextLevelZone2" parent="LevelEnds" unique_id=615998104 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone2" parent="Pausable/LevelEnds" unique_id=615998104 instance=ExtResource("2_iixi8")]
 position = Vector2(584, 144)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 2
 CameraPosForRoom = Vector2(576, 0)
 
-[node name="NextLevelZone9" parent="LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone9" parent="Pausable/LevelEnds" unique_id=1079660823 instance=ExtResource("2_iixi8")]
 position = Vector2(18, 134)
 scale = Vector2(0.5656198, 8.933689)
 hasBomb = true
 
-[node name="NextLevelZone3" parent="LevelEnds" unique_id=1516089079 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone3" parent="Pausable/LevelEnds" unique_id=1516089079 instance=ExtResource("2_iixi8")]
 position = Vector2(1159.0001, 135)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 3
 CameraPosForRoom = Vector2(1152, 0)
 
-[node name="NextLevelZone4" parent="LevelEnds" unique_id=1513773911 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone4" parent="Pausable/LevelEnds" unique_id=1513773911 instance=ExtResource("2_iixi8")]
 position = Vector2(1740, 162.99998)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 4
 CameraPosForRoom = Vector2(1728, 0)
 
-[node name="NextLevelZone5" parent="LevelEnds" unique_id=2118055591 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone5" parent="Pausable/LevelEnds" unique_id=2118055591 instance=ExtResource("2_iixi8")]
 position = Vector2(3367, -268)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 6
@@ -157,7 +166,7 @@ LimitRight = 6679.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="NextLevelZone8" parent="LevelEnds" unique_id=727985136 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone8" parent="Pausable/LevelEnds" unique_id=727985136 instance=ExtResource("2_iixi8")]
 position = Vector2(6550, -400)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 8
@@ -167,7 +176,7 @@ LimitRight = 100000.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="NextLevelZone11" parent="LevelEnds" unique_id=870747828 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone11" parent="Pausable/LevelEnds" unique_id=870747828 instance=ExtResource("2_iixi8")]
 position = Vector2(6778, 170.99998)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 10
@@ -177,7 +186,7 @@ LimitRight = 100000.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="NextLevelZone12" parent="LevelEnds" unique_id=449303472 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone12" parent="Pausable/LevelEnds" unique_id=449303472 instance=ExtResource("2_iixi8")]
 position = Vector2(7354, 171)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 11
@@ -188,7 +197,7 @@ LimitRight = 8053.0
 LimitUp = -10000000.0
 LimitDown = 1000000.0
 
-[node name="NextLevelZone10" parent="LevelEnds" unique_id=207823857 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone10" parent="Pausable/LevelEnds" unique_id=207823857 instance=ExtResource("2_iixi8")]
 position = Vector2(6608, 167)
 scale = Vector2(2, 8.934)
 CrlevelNum = 9
@@ -198,7 +207,7 @@ LimitRight = 100000.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="NextLevelZone7" parent="LevelEnds" unique_id=512030735 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone7" parent="Pausable/LevelEnds" unique_id=512030735 instance=ExtResource("2_iixi8")]
 position = Vector2(4002.0002, -272)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 7
@@ -209,7 +218,7 @@ LimitRight = 6679.0
 LimitUp = -10000000.0
 LimitDown = -20.0
 
-[node name="NextLevelZone6" parent="LevelEnds" unique_id=1884105049 instance=ExtResource("2_iixi8")]
+[node name="NextLevelZone6" parent="Pausable/LevelEnds" unique_id=1884105049 instance=ExtResource("2_iixi8")]
 position = Vector2(2323, 142)
 scale = Vector2(0.5656198, 8.933689)
 CrlevelNum = 5
@@ -221,184 +230,184 @@ LimitRight = 3367.0
 LimitUp = -10000000.0
 LimitDown = 364.0
 
-[node name="RegularGround" type="Node" parent="." unique_id=180655764]
+[node name="RegularGround" type="Node" parent="Pausable" unique_id=180655764]
 
-[node name="Explodable" parent="RegularGround" unique_id=1984129790 instance=ExtResource("3_hwvp3")]
+[node name="Explodable" parent="Pausable/RegularGround" unique_id=1984129790 instance=ExtResource("3_hwvp3")]
 position = Vector2(1958.0001, 402.00003)
 scale = Vector2(2.8, 23.56)
 
-[node name="Explodable2" parent="RegularGround" unique_id=1034820942 instance=ExtResource("3_hwvp3")]
+[node name="Explodable2" parent="Pausable/RegularGround" unique_id=1034820942 instance=ExtResource("3_hwvp3")]
 position = Vector2(7673, 3017.0002)
 scale = Vector2(11.11999, 13.12)
 
-[node name="RegularG2" parent="RegularGround" unique_id=649722773 instance=ExtResource("1_tlcug")]
+[node name="RegularG2" parent="Pausable/RegularGround" unique_id=649722773 instance=ExtResource("1_tlcug")]
 position = Vector2(860.9999, 404)
 scale = Vector2(56.079994, 10)
 
-[node name="RegularG5" parent="RegularGround" unique_id=387156660 instance=ExtResource("1_tlcug")]
+[node name="RegularG5" parent="Pausable/RegularGround" unique_id=387156660 instance=ExtResource("1_tlcug")]
 position = Vector2(1838, 404.00003)
 scale = Vector2(5, 10)
 
-[node name="RegularG7" parent="RegularGround" unique_id=540631050 instance=ExtResource("1_tlcug")]
+[node name="RegularG7" parent="Pausable/RegularGround" unique_id=540631050 instance=ExtResource("1_tlcug")]
 position = Vector2(2469.0002, 404)
 scale = Vector2(5, 10)
 
-[node name="RegularG8" parent="RegularGround" unique_id=1716211166 instance=ExtResource("1_tlcug")]
+[node name="RegularG8" parent="Pausable/RegularGround" unique_id=1716211166 instance=ExtResource("1_tlcug")]
 position = Vector2(2677.0002, 388)
 scale = Vector2(5, 12)
 
-[node name="RegularG9" parent="RegularGround" unique_id=816923752 instance=ExtResource("1_tlcug")]
+[node name="RegularG9" parent="Pausable/RegularGround" unique_id=816923752 instance=ExtResource("1_tlcug")]
 position = Vector2(2877.9998, -18)
 scale = Vector2(5, 12)
 
-[node name="RegularG10" parent="RegularGround" unique_id=808241602 instance=ExtResource("1_tlcug")]
+[node name="RegularG10" parent="Pausable/RegularGround" unique_id=808241602 instance=ExtResource("1_tlcug")]
 position = Vector2(3062.0002, 18.000002)
 scale = Vector2(2.6400003, 12)
 
-[node name="RegularG11" parent="RegularGround" unique_id=2139653441 instance=ExtResource("1_tlcug")]
+[node name="RegularG11" parent="Pausable/RegularGround" unique_id=2139653441 instance=ExtResource("1_tlcug")]
 position = Vector2(3214, 40.999996)
 scale = Vector2(2.6400003, 12)
 
-[node name="RegularG6" parent="RegularGround" unique_id=2122959211 instance=ExtResource("1_tlcug")]
+[node name="RegularG6" parent="Pausable/RegularGround" unique_id=2122959211 instance=ExtResource("1_tlcug")]
 position = Vector2(2205.0002, 404)
 scale = Vector2(13, 10)
 
-[node name="RegularG12" parent="RegularGround" unique_id=645411021 instance=ExtResource("1_tlcug")]
+[node name="RegularG12" parent="Pausable/RegularGround" unique_id=645411021 instance=ExtResource("1_tlcug")]
 position = Vector2(3559, 31.000002)
 scale = Vector2(13, 10)
 
-[node name="RegularG13" parent="RegularGround" unique_id=84931412 instance=ExtResource("1_tlcug")]
+[node name="RegularG13" parent="Pausable/RegularGround" unique_id=84931412 instance=ExtResource("1_tlcug")]
 position = Vector2(4009.001, 31)
 scale = Vector2(23.200008, 10)
 
-[node name="RegularG14" parent="RegularGround" unique_id=918950926 instance=ExtResource("1_tlcug")]
+[node name="RegularG14" parent="Pausable/RegularGround" unique_id=918950926 instance=ExtResource("1_tlcug")]
 position = Vector2(4540.0005, 31.000002)
 scale = Vector2(4.9199886, 10)
 
-[node name="RegularG15" parent="RegularGround" unique_id=834718360 instance=ExtResource("1_tlcug")]
+[node name="RegularG15" parent="Pausable/RegularGround" unique_id=834718360 instance=ExtResource("1_tlcug")]
 position = Vector2(4775.0005, 31.000002)
 scale = Vector2(4.9199886, 10)
 
-[node name="RegularG17" parent="RegularGround" unique_id=1750059052 instance=ExtResource("1_tlcug")]
+[node name="RegularG17" parent="Pausable/RegularGround" unique_id=1750059052 instance=ExtResource("1_tlcug")]
 position = Vector2(5030, 31)
 scale = Vector2(4.9199886, 10)
 
-[node name="RegularG18" parent="RegularGround" unique_id=1495492126 instance=ExtResource("1_tlcug")]
+[node name="RegularG18" parent="Pausable/RegularGround" unique_id=1495492126 instance=ExtResource("1_tlcug")]
 position = Vector2(5275, 31.000002)
 scale = Vector2(16.91997, 10)
 
-[node name="RegularG19" parent="RegularGround" unique_id=912738730 instance=ExtResource("1_tlcug")]
+[node name="RegularG19" parent="Pausable/RegularGround" unique_id=912738730 instance=ExtResource("1_tlcug")]
 position = Vector2(6463.9995, -132)
 scale = Vector2(7.8799305, 10)
 
-[node name="RegularG20" parent="RegularGround" unique_id=521761343 instance=ExtResource("1_tlcug")]
+[node name="RegularG20" parent="Pausable/RegularGround" unique_id=521761343 instance=ExtResource("1_tlcug")]
 position = Vector2(6772.9995, -132)
 scale = Vector2(7.8799305, 10)
 
-[node name="RegularG22" parent="RegularGround" unique_id=1512435204 instance=ExtResource("1_tlcug")]
+[node name="RegularG22" parent="Pausable/RegularGround" unique_id=1512435204 instance=ExtResource("1_tlcug")]
 position = Vector2(6995.9985, -132)
 scale = Vector2(7.11997, 10)
 
-[node name="RegularG21" parent="RegularGround" unique_id=1399204121 instance=ExtResource("1_tlcug")]
+[node name="RegularG21" parent="Pausable/RegularGround" unique_id=1399204121 instance=ExtResource("1_tlcug")]
 position = Vector2(6703.9995, 465)
 scale = Vector2(19.59993, 10)
 
-[node name="RegularG23" parent="RegularGround" unique_id=614938693 instance=ExtResource("1_tlcug")]
+[node name="RegularG23" parent="Pausable/RegularGround" unique_id=614938693 instance=ExtResource("1_tlcug")]
 position = Vector2(7192.0005, 465.00003)
 scale = Vector2(19.59993, 10)
 
-[node name="RegularG27" parent="RegularGround" unique_id=1534026002 instance=ExtResource("1_tlcug")]
+[node name="RegularG27" parent="Pausable/RegularGround" unique_id=1534026002 instance=ExtResource("1_tlcug")]
 position = Vector2(7285, 3252.9998)
 rotation = 0.7853982
 scale = Vector2(19.59993, 10)
 
-[node name="RegularG29" parent="RegularGround" unique_id=619451695 instance=ExtResource("1_tlcug")]
+[node name="RegularG29" parent="Pausable/RegularGround" unique_id=619451695 instance=ExtResource("1_tlcug")]
 position = Vector2(7459.0005, 3522)
 rotation = 1.5707964
 scale = Vector2(10, 10)
 
-[node name="RegularG31" parent="RegularGround" unique_id=179856787 instance=ExtResource("1_tlcug")]
+[node name="RegularG31" parent="Pausable/RegularGround" unique_id=179856787 instance=ExtResource("1_tlcug")]
 position = Vector2(7654, 4312)
 rotation = 1.5707964
 scale = Vector2(10, 47.480007)
 
-[node name="RegularG32" parent="RegularGround" unique_id=1809487131 instance=ExtResource("1_tlcug")]
+[node name="RegularG32" parent="Pausable/RegularGround" unique_id=1809487131 instance=ExtResource("1_tlcug")]
 position = Vector2(7309.0005, 4214)
 rotation = 3.1415927
 scale = Vector2(10, 47.480007)
 
-[node name="RegularG33" parent="RegularGround" unique_id=31539511 instance=ExtResource("1_tlcug")]
+[node name="RegularG33" parent="Pausable/RegularGround" unique_id=31539511 instance=ExtResource("1_tlcug")]
 position = Vector2(8017, 4229)
 rotation = 3.1415927
 scale = Vector2(10, 47.480007)
 
-[node name="RegularG30" parent="RegularGround" unique_id=608321090 instance=ExtResource("1_tlcug")]
+[node name="RegularG30" parent="Pausable/RegularGround" unique_id=608321090 instance=ExtResource("1_tlcug")]
 position = Vector2(7865.0005, 3523)
 rotation = 1.5707964
 scale = Vector2(10, 10)
 
-[node name="RegularG28" parent="RegularGround" unique_id=1981954495 instance=ExtResource("1_tlcug")]
+[node name="RegularG28" parent="Pausable/RegularGround" unique_id=1981954495 instance=ExtResource("1_tlcug")]
 position = Vector2(8039.0015, 3253.9995)
 rotation = 2.3561945
 scale = Vector2(19.59993, 10)
 
-[node name="RegularG26" parent="RegularGround" unique_id=739726555 instance=ExtResource("1_tlcug")]
+[node name="RegularG26" parent="Pausable/RegularGround" unique_id=739726555 instance=ExtResource("1_tlcug")]
 position = Vector2(7674, 2061)
 scale = Vector2(2, 1)
 
-[node name="RegularG24" parent="RegularGround" unique_id=236512236 instance=ExtResource("1_tlcug")]
+[node name="RegularG24" parent="Pausable/RegularGround" unique_id=236512236 instance=ExtResource("1_tlcug")]
 position = Vector2(7994.0005, 1904.9999)
 scale = Vector2(10, 100)
 
-[node name="RegularG25" parent="RegularGround" unique_id=2091299222 instance=ExtResource("1_tlcug")]
+[node name="RegularG25" parent="Pausable/RegularGround" unique_id=2091299222 instance=ExtResource("1_tlcug")]
 position = Vector2(7346.0005, 1905)
 scale = Vector2(10, 100)
 
-[node name="RegularG16" parent="RegularGround" unique_id=549862082 instance=ExtResource("1_tlcug")]
+[node name="RegularG16" parent="Pausable/RegularGround" unique_id=549862082 instance=ExtResource("1_tlcug")]
 visible = false
 position = Vector2(4903.0005, 31.000002)
 scale = Vector2(3.0799885, 10)
 
-[node name="RegularG4" parent="RegularGround" unique_id=1454021278 instance=ExtResource("1_tlcug")]
+[node name="RegularG4" parent="Pausable/RegularGround" unique_id=1454021278 instance=ExtResource("1_tlcug")]
 position = Vector2(1181, -135)
 scale = Vector2(84, 10)
 
-[node name="RegularG3" parent="RegularGround" unique_id=662072088 instance=ExtResource("1_tlcug")]
+[node name="RegularG3" parent="Pausable/RegularGround" unique_id=662072088 instance=ExtResource("1_tlcug")]
 position = Vector2(-13, 154.00002)
 scale = Vector2(0.8879185, 9.994125)
 
-[node name="DeathZone" parent="RegularGround" unique_id=1282278703 instance=ExtResource("5_afv7b")]
+[node name="DeathZone" parent="Pausable/RegularGround" unique_id=1282278703 instance=ExtResource("5_afv7b")]
 position = Vector2(1960.0001, 332)
 scale = Vector2(14.806113, 0.8919134)
 
-[node name="DeathZone2" parent="RegularGround" unique_id=1631437074 instance=ExtResource("5_afv7b")]
+[node name="DeathZone2" parent="Pausable/RegularGround" unique_id=1631437074 instance=ExtResource("5_afv7b")]
 position = Vector2(2555, 345)
 scale = Vector2(14.806113, 0.8919134)
 
-[node name="DeathZone5" parent="RegularGround" unique_id=1992391486 instance=ExtResource("5_afv7b")]
+[node name="DeathZone5" parent="Pausable/RegularGround" unique_id=1992391486 instance=ExtResource("5_afv7b")]
 position = Vector2(3187.9998, 348)
 scale = Vector2(54.40612, 0.8919134)
 
-[node name="DeathZone7" parent="RegularGround" unique_id=1820826239 instance=ExtResource("5_afv7b")]
+[node name="DeathZone7" parent="Pausable/RegularGround" unique_id=1820826239 instance=ExtResource("5_afv7b")]
 position = Vector2(4731, -6.0796738e-06)
 scale = Vector2(54.40612, 0.8919134)
 
-[node name="DeathZone8" parent="RegularGround" unique_id=1065497507 instance=ExtResource("5_afv7b")]
+[node name="DeathZone8" parent="Pausable/RegularGround" unique_id=1065497507 instance=ExtResource("5_afv7b")]
 position = Vector2(5921.9995, -8.000001)
 scale = Vector2(54.40612, 0.8919134)
 
-[node name="DeathZone9" parent="RegularGround" unique_id=1094329320 instance=ExtResource("5_afv7b")]
+[node name="DeathZone9" parent="Pausable/RegularGround" unique_id=1094329320 instance=ExtResource("5_afv7b")]
 position = Vector2(7320.999, -234.00002)
 scale = Vector2(23.766125, 0.8919134)
 
-[node name="DeathZone6" parent="RegularGround" unique_id=245428677 instance=ExtResource("5_afv7b")]
+[node name="DeathZone6" parent="Pausable/RegularGround" unique_id=245428677 instance=ExtResource("5_afv7b")]
 position = Vector2(3566.0002, 279)
 rotation = 1.5707964
 scale = Vector2(14.806113, 0.8919134)
 
-[node name="Text" type="Node" parent="." unique_id=1388493422]
+[node name="Text" type="Node" parent="Pausable" unique_id=1388493422]
 
-[node name="TextBox" parent="Text" unique_id=655161147 instance=ExtResource("4_jv26f")]
+[node name="TextBox" parent="Pausable/Text" unique_id=655161147 instance=ExtResource("4_jv26f")]
 offset_left = 693.0
 offset_top = 90.0
 offset_right = 793.0
@@ -406,7 +415,7 @@ offset_bottom = 149.0
 text = "Watch out for these Guys
 They can come from [i]ANYWHERE[/i] ;]"
 
-[node name="TextBox3" parent="Text" unique_id=1685225847 instance=ExtResource("4_jv26f")]
+[node name="TextBox3" parent="Pausable/Text" unique_id=1685225847 instance=ExtResource("4_jv26f")]
 offset_left = 40.0
 offset_top = 127.0
 offset_right = 140.0
@@ -415,7 +424,7 @@ text = "Can you Walk to the other side?
          ==>"
 HideOnExit = true
 
-[node name="TextBox4" parent="Text" unique_id=1595198072 instance=ExtResource("4_jv26f")]
+[node name="TextBox4" parent="Pausable/Text" unique_id=1595198072 instance=ExtResource("4_jv26f")]
 offset_left = 416.0
 offset_top = 114.0
 offset_right = 528.0
@@ -430,7 +439,7 @@ text = "GOOD JOB :D
  (____).__|
   (___)__.|_____"
 
-[node name="TextBox2" parent="Text" unique_id=1497907798 instance=ExtResource("4_jv26f")]
+[node name="TextBox2" parent="Pausable/Text" unique_id=1497907798 instance=ExtResource("4_jv26f")]
 offset_left = 1210.0
 offset_top = 129.0
 offset_right = 1333.0
@@ -438,7 +447,7 @@ offset_bottom = 188.0
 text = "Press [i]SPACE[/i] to Jump [i]or whatever key you bound jump to[/i]"
 HideOnExit = true
 
-[node name="TextBox5" parent="Text" unique_id=1549278200 instance=ExtResource("4_jv26f")]
+[node name="TextBox5" parent="Pausable/Text" unique_id=1549278200 instance=ExtResource("4_jv26f")]
 offset_left = 1401.0
 offset_top = 162.0
 offset_right = 1537.0
@@ -446,14 +455,14 @@ offset_bottom = 221.0
 text = "Oh you didn't jump
 ...Thats okay I guess"
 
-[node name="TextBox6" parent="Text" unique_id=354999434 instance=ExtResource("4_jv26f")]
+[node name="TextBox6" parent="Pausable/Text" unique_id=354999434 instance=ExtResource("4_jv26f")]
 offset_left = 2018.0
 offset_top = 140.0
 offset_right = 2160.0
 offset_bottom = 199.0
 text = "You cant jump carrying that heavy [i]BOMB[/i]"
 
-[node name="TextBox8" parent="Text" unique_id=944742343 instance=ExtResource("4_jv26f")]
+[node name="TextBox8" parent="Pausable/Text" unique_id=944742343 instance=ExtResource("4_jv26f")]
 offset_left = 3392.0
 offset_top = -244.0
 offset_right = 3534.0
@@ -462,7 +471,7 @@ text = "[i]Oh you made it...[/i]
 ...Well thats all the game I got, [i]bye[/i]"
 HideOnExit = true
 
-[node name="TextBox15" parent="Text" unique_id=1748112278 instance=ExtResource("4_jv26f")]
+[node name="TextBox15" parent="Pausable/Text" unique_id=1748112278 instance=ExtResource("4_jv26f")]
 offset_left = 6638.0
 offset_top = -388.0
 offset_right = 6780.0
@@ -470,7 +479,7 @@ offset_bottom = -329.0
 text = "Alright. alright. But youll [i]NEVER[/i] make it out of this room"
 HideOnExit = true
 
-[node name="TextBox16" parent="Text" unique_id=1724748189 instance=ExtResource("4_jv26f")]
+[node name="TextBox16" parent="Pausable/Text" unique_id=1724748189 instance=ExtResource("4_jv26f")]
 offset_left = 6648.0
 offset_top = 207.0
 offset_right = 6790.0
@@ -479,7 +488,7 @@ theme_override_font_sizes/italics_font_size = 23
 text = "You Know [i]WHAT?![/i]"
 HideOnExit = true
 
-[node name="TextBox17" parent="Text" unique_id=1870603323 instance=ExtResource("4_jv26f")]
+[node name="TextBox17" parent="Pausable/Text" unique_id=1870603323 instance=ExtResource("4_jv26f")]
 offset_left = 6801.0
 offset_top = 211.0
 offset_right = 6943.0
@@ -488,7 +497,7 @@ text = "I'm fresh out of Ideas
 "
 HideOnExit = true
 
-[node name="TextBox9" parent="Text" unique_id=1570771242 instance=ExtResource("4_jv26f")]
+[node name="TextBox9" parent="Pausable/Text" unique_id=1570771242 instance=ExtResource("4_jv26f")]
 offset_left = 3484.0
 offset_top = -233.0
 offset_right = 3655.0
@@ -496,7 +505,7 @@ offset_bottom = -174.0
 text = "No [i]Really[/i] Thats it"
 HideOnExit = true
 
-[node name="TextBox10" parent="Text" unique_id=1257506254 instance=ExtResource("4_jv26f")]
+[node name="TextBox10" parent="Pausable/Text" unique_id=1257506254 instance=ExtResource("4_jv26f")]
 offset_left = 3608.0
 offset_top = -228.0
 offset_right = 3779.0
@@ -504,7 +513,7 @@ offset_bottom = -169.0
 text = "Ignore The [i]BOMBS[/i]"
 HideOnExit = true
 
-[node name="TextBox11" parent="Text" unique_id=86778291 instance=ExtResource("4_jv26f")]
+[node name="TextBox11" parent="Pausable/Text" unique_id=86778291 instance=ExtResource("4_jv26f")]
 offset_left = 4029.0
 offset_top = -236.0
 offset_right = 4200.0
@@ -512,7 +521,7 @@ offset_bottom = -177.0
 text = "Fine Then..."
 HideOnExit = true
 
-[node name="TextBox12" parent="Text" unique_id=1069400512 instance=ExtResource("4_jv26f")]
+[node name="TextBox12" parent="Pausable/Text" unique_id=1069400512 instance=ExtResource("4_jv26f")]
 offset_left = 4126.0
 offset_top = -239.0
 offset_right = 4297.0
@@ -523,7 +532,7 @@ theme_override_font_sizes/italics_font_size = 24
 text = "Lets [i]PLAY[/i]"
 HideOnExit = true
 
-[node name="TextBox18" parent="Text" unique_id=1711980582 instance=ExtResource("4_jv26f")]
+[node name="TextBox18" parent="Pausable/Text" unique_id=1711980582 instance=ExtResource("4_jv26f")]
 offset_left = 6948.0
 offset_top = 165.0
 offset_right = 7119.0
@@ -541,7 +550,7 @@ text = "So lets just get to the [i]MAIN SHOW[/i]
 "
 HideOnExit = true
 
-[node name="TextBox14" parent="Text" unique_id=1821703254 instance=ExtResource("4_jv26f")]
+[node name="TextBox14" parent="Pausable/Text" unique_id=1821703254 instance=ExtResource("4_jv26f")]
 offset_left = 6559.0
 offset_top = -394.0
 offset_right = 6730.0
@@ -552,7 +561,7 @@ theme_override_font_sizes/italics_font_size = 24
 text = "YOUR [i]STILL[/i] HERE?!"
 HideOnExit = true
 
-[node name="TextBox13" parent="Text" unique_id=1345364895 instance=ExtResource("4_jv26f")]
+[node name="TextBox13" parent="Pausable/Text" unique_id=1345364895 instance=ExtResource("4_jv26f")]
 offset_left = 4861.0
 offset_top = -110.0
 offset_right = 5032.0
@@ -563,7 +572,7 @@ theme_override_font_sizes/italics_font_size = 20
 text = "[i]HAVING FUN?[/i]"
 ShowOnEnter = false
 
-[node name="TextBox7" parent="Text" unique_id=953243116 instance=ExtResource("4_jv26f")]
+[node name="TextBox7" parent="Pausable/Text" unique_id=953243116 instance=ExtResource("4_jv26f")]
 offset_left = 1770.0
 offset_top = 117.0
 offset_right = 1912.0
@@ -571,9 +580,13 @@ offset_bottom = 189.0
 text = "Grab a [i]Bomb[/i] here and blow up that blockade. Grab One more before you jump across
         \\/"
 
-[node name="SlideGround" type="Node" parent="." unique_id=220890145]
+[node name="Sprite2D" type="Sprite2D" parent="Pausable/Text" unique_id=1639064295]
+position = Vector2(209, 334)
+texture = ExtResource("8_irw6p")
 
-[node name="SlideG" parent="SlideGround" unique_id=1820461307 instance=ExtResource("4_xgxfi")]
+[node name="SlideGround" type="Node" parent="Pausable" unique_id=220890145]
+
+[node name="SlideG" parent="Pausable/SlideGround" unique_id=1820461307 instance=ExtResource("4_xgxfi")]
 position = Vector2(767, 406.00003)
 scale = Vector2(1, 10)
 XChange = 0.0
@@ -582,7 +595,7 @@ detecOffsetX = -60.0
 ReturnToStart = true
 WaitTime = 1.0
 
-[node name="SlideG4" parent="SlideGround" unique_id=1271890211 instance=ExtResource("4_xgxfi")]
+[node name="SlideG4" parent="Pausable/SlideGround" unique_id=1271890211 instance=ExtResource("4_xgxfi")]
 position = Vector2(1647, -134.99998)
 rotation = 3.1415927
 scale = Vector2(1, 10)
@@ -591,7 +604,7 @@ YChange = 250.0
 detecOffsetX = 100.0
 ReturnToStart = true
 
-[node name="SlideG14" parent="SlideGround" unique_id=1870866184 instance=ExtResource("4_xgxfi")]
+[node name="SlideG14" parent="Pausable/SlideGround" unique_id=1870866184 instance=ExtResource("4_xgxfi")]
 position = Vector2(5473, -579)
 rotation = 3.1415927
 scale = Vector2(1.36, 10)
@@ -602,7 +615,7 @@ ReturnToStart = true
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG20" parent="SlideGround" unique_id=1776486144 instance=ExtResource("4_xgxfi")]
+[node name="SlideG20" parent="Pausable/SlideGround" unique_id=1776486144 instance=ExtResource("4_xgxfi")]
 position = Vector2(6821, -669.00006)
 rotation = 3.1415927
 scale = Vector2(1.36, 10)
@@ -612,7 +625,7 @@ detecOffsetX = -50.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG21" parent="SlideGround" unique_id=1568789016 instance=ExtResource("4_xgxfi")]
+[node name="SlideG21" parent="Pausable/SlideGround" unique_id=1568789016 instance=ExtResource("4_xgxfi")]
 position = Vector2(6907.9995, -669.00006)
 rotation = 3.1415927
 scale = Vector2(1.36, 10)
@@ -622,7 +635,7 @@ detecOffsetX = -50.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG22" parent="SlideGround" unique_id=1305365027 instance=ExtResource("4_xgxfi")]
+[node name="SlideG22" parent="Pausable/SlideGround" unique_id=1305365027 instance=ExtResource("4_xgxfi")]
 position = Vector2(6989, -669.00006)
 rotation = 3.1415927
 scale = Vector2(1.36, 10)
@@ -632,7 +645,7 @@ detecOffsetX = -50.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG15" parent="SlideGround" unique_id=740173623 instance=ExtResource("4_xgxfi")]
+[node name="SlideG15" parent="Pausable/SlideGround" unique_id=740173623 instance=ExtResource("4_xgxfi")]
 position = Vector2(5947, -144)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -645,7 +658,7 @@ detecOffsetY = 20.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG24" parent="SlideGround" unique_id=1151394938 instance=ExtResource("4_xgxfi")]
+[node name="SlideG24" parent="Pausable/SlideGround" unique_id=1151394938 instance=ExtResource("4_xgxfi")]
 position = Vector2(8080.0005, 713.00006)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -658,7 +671,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG37" parent="SlideGround" unique_id=257008777 instance=ExtResource("4_xgxfi")]
+[node name="SlideG37" parent="Pausable/SlideGround" unique_id=257008777 instance=ExtResource("4_xgxfi")]
 position = Vector2(8051, 1743)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -671,7 +684,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG39" parent="SlideGround" unique_id=1417871176 instance=ExtResource("4_xgxfi")]
+[node name="SlideG39" parent="Pausable/SlideGround" unique_id=1417871176 instance=ExtResource("4_xgxfi")]
 position = Vector2(8007, 2024.0001)
 rotation = 4.712389
 scale = Vector2(10, 8.28002)
@@ -684,7 +697,7 @@ ReturnToStart = true
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG25" parent="SlideGround" unique_id=1103868332 instance=ExtResource("4_xgxfi")]
+[node name="SlideG25" parent="Pausable/SlideGround" unique_id=1103868332 instance=ExtResource("4_xgxfi")]
 position = Vector2(8038.0005, 752.99994)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -697,7 +710,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG26" parent="SlideGround" unique_id=1030650178 instance=ExtResource("4_xgxfi")]
+[node name="SlideG26" parent="Pausable/SlideGround" unique_id=1030650178 instance=ExtResource("4_xgxfi")]
 position = Vector2(7999.0005, 793.99994)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -710,7 +723,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG27" parent="SlideGround" unique_id=282524212 instance=ExtResource("4_xgxfi")]
+[node name="SlideG27" parent="Pausable/SlideGround" unique_id=282524212 instance=ExtResource("4_xgxfi")]
 position = Vector2(7966.0005, 835.99994)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -723,7 +736,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneR = true
 
-[node name="SlideG33" parent="SlideGround" unique_id=1896459360 instance=ExtResource("4_xgxfi")]
+[node name="SlideG33" parent="Pausable/SlideGround" unique_id=1896459360 instance=ExtResource("4_xgxfi")]
 position = Vector2(7531, 1411)
 rotation = 9.424778
 scale = Vector2(2, 2)
@@ -737,7 +750,7 @@ WaitTime = 0.5
 deathzoneU = true
 HiddenAtStart = true
 
-[node name="SlideG34" parent="SlideGround" unique_id=1063363627 instance=ExtResource("4_xgxfi")]
+[node name="SlideG34" parent="Pausable/SlideGround" unique_id=1063363627 instance=ExtResource("4_xgxfi")]
 position = Vector2(7624, 1446)
 rotation = 9.424778
 scale = Vector2(2, 2)
@@ -751,7 +764,7 @@ WaitTime = 0.5
 deathzoneU = true
 HiddenAtStart = true
 
-[node name="SlideG28" parent="SlideGround" unique_id=1653762523 instance=ExtResource("4_xgxfi")]
+[node name="SlideG28" parent="Pausable/SlideGround" unique_id=1653762523 instance=ExtResource("4_xgxfi")]
 position = Vector2(7263, 1049)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -764,7 +777,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG36" parent="SlideGround" unique_id=1296389367 instance=ExtResource("4_xgxfi")]
+[node name="SlideG36" parent="Pausable/SlideGround" unique_id=1296389367 instance=ExtResource("4_xgxfi")]
 position = Vector2(7302, 1745.9999)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -777,7 +790,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG38" parent="SlideGround" unique_id=347312333 instance=ExtResource("4_xgxfi")]
+[node name="SlideG38" parent="Pausable/SlideGround" unique_id=347312333 instance=ExtResource("4_xgxfi")]
 position = Vector2(7336, 2022.9998)
 rotation = 7.853982
 scale = Vector2(10, 8.28002)
@@ -790,7 +803,7 @@ ReturnToStart = true
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG29" parent="SlideGround" unique_id=1985782434 instance=ExtResource("4_xgxfi")]
+[node name="SlideG29" parent="Pausable/SlideGround" unique_id=1985782434 instance=ExtResource("4_xgxfi")]
 position = Vector2(7370, 1367)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -804,7 +817,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG32" parent="SlideGround" unique_id=731895036 instance=ExtResource("4_xgxfi")]
+[node name="SlideG32" parent="Pausable/SlideGround" unique_id=731895036 instance=ExtResource("4_xgxfi")]
 position = Vector2(7370, 1325)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -818,7 +831,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG30" parent="SlideGround" unique_id=708661518 instance=ExtResource("4_xgxfi")]
+[node name="SlideG30" parent="Pausable/SlideGround" unique_id=708661518 instance=ExtResource("4_xgxfi")]
 position = Vector2(7370, 1408)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -832,7 +845,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG31" parent="SlideGround" unique_id=1986020146 instance=ExtResource("4_xgxfi")]
+[node name="SlideG31" parent="Pausable/SlideGround" unique_id=1986020146 instance=ExtResource("4_xgxfi")]
 position = Vector2(7370, 1450)
 rotation = 7.853982
 scale = Vector2(1.36, 8.28002)
@@ -846,7 +859,7 @@ WaitTime = 0.5
 deathzoneU = true
 deathzoneL = true
 
-[node name="SlideG35" parent="SlideGround" unique_id=633994659 instance=ExtResource("4_xgxfi")]
+[node name="SlideG35" parent="Pausable/SlideGround" unique_id=633994659 instance=ExtResource("4_xgxfi")]
 position = Vector2(7673, 2826)
 rotation = 7.853982
 scale = Vector2(1.36, 11.48002)
@@ -855,7 +868,7 @@ YChange = 0.0
 deathzoneL = true
 exploadable = true
 
-[node name="SlideG16" parent="SlideGround" unique_id=813219313 instance=ExtResource("4_xgxfi")]
+[node name="SlideG16" parent="Pausable/SlideGround" unique_id=813219313 instance=ExtResource("4_xgxfi")]
 position = Vector2(6136, -184)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -867,7 +880,7 @@ detecOffsetY = 25.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG17" parent="SlideGround" unique_id=293380512 instance=ExtResource("4_xgxfi")]
+[node name="SlideG17" parent="Pausable/SlideGround" unique_id=293380512 instance=ExtResource("4_xgxfi")]
 position = Vector2(6275, -227.00003)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -879,7 +892,7 @@ detecOffsetY = 25.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG18" parent="SlideGround" unique_id=272394042 instance=ExtResource("4_xgxfi")]
+[node name="SlideG18" parent="Pausable/SlideGround" unique_id=272394042 instance=ExtResource("4_xgxfi")]
 position = Vector2(6409, -269.99997)
 rotation = 4.712389
 scale = Vector2(1.36, 8.28002)
@@ -891,7 +904,7 @@ detecOffsetY = 25.0
 WaitTime = 0.5
 deathzoneU = true
 
-[node name="SlideG2" parent="SlideGround" unique_id=1295688320 instance=ExtResource("4_xgxfi")]
+[node name="SlideG2" parent="Pausable/SlideGround" unique_id=1295688320 instance=ExtResource("4_xgxfi")]
 position = Vector2(1108, 278)
 rotation = -1.5707964
 scale = Vector2(2, 2.8)
@@ -903,7 +916,7 @@ timeY = 0.05
 deathzoneU = true
 deathZoneOffTweenEnd = true
 
-[node name="SlideG3" parent="SlideGround" unique_id=2055827498 instance=ExtResource("4_xgxfi")]
+[node name="SlideG3" parent="Pausable/SlideGround" unique_id=2055827498 instance=ExtResource("4_xgxfi")]
 position = Vector2(1109, 176)
 rotation = -4.712389
 scale = Vector2(1, 3)
@@ -914,7 +927,7 @@ deathzoneU = true
 deathZoneOffTweenEnd = true
 HiddenAtStart = true
 
-[node name="SlideG11" parent="SlideGround" unique_id=151179495 instance=ExtResource("4_xgxfi")]
+[node name="SlideG11" parent="Pausable/SlideGround" unique_id=151179495 instance=ExtResource("4_xgxfi")]
 position = Vector2(4969.0005, -179)
 rotation = -7.853982
 scale = Vector2(1, 1.1600782)
@@ -928,7 +941,7 @@ deathzoneR = true
 deathZoneOffTweenEnd = true
 HiddenAtStart = true
 
-[node name="SlideG12" parent="SlideGround" unique_id=742561773 instance=ExtResource("4_xgxfi")]
+[node name="SlideG12" parent="Pausable/SlideGround" unique_id=742561773 instance=ExtResource("4_xgxfi")]
 position = Vector2(5312, -90)
 rotation = -7.853982
 XChange = -400.0
@@ -941,7 +954,7 @@ timeX = 0.6
 deathzoneU = true
 deathZoneOffTweenEnd = true
 
-[node name="SlideG13" parent="SlideGround" unique_id=778758238 instance=ExtResource("4_xgxfi")]
+[node name="SlideG13" parent="Pausable/SlideGround" unique_id=778758238 instance=ExtResource("4_xgxfi")]
 position = Vector2(5473, -90)
 rotation = -7.853982
 XChange = -400.0
@@ -954,7 +967,7 @@ timeX = 0.6
 deathzoneU = true
 deathZoneOffTweenEnd = true
 
-[node name="SlideG5" parent="SlideGround" unique_id=164238667 instance=ExtResource("4_xgxfi")]
+[node name="SlideG5" parent="Pausable/SlideGround" unique_id=164238667 instance=ExtResource("4_xgxfi")]
 position = Vector2(2581, 404.00003)
 rotation = -6.2831855
 scale = Vector2(2, 10)
@@ -965,7 +978,7 @@ ReturnToStart = true
 WaitTime = 1.0
 deathzoneL = true
 
-[node name="SlideG10" parent="SlideGround" unique_id=1570552405 instance=ExtResource("4_xgxfi")]
+[node name="SlideG10" parent="Pausable/SlideGround" unique_id=1570552405 instance=ExtResource("4_xgxfi")]
 position = Vector2(4651.9995, 31.000002)
 rotation = -6.2831855
 scale = Vector2(2.88, 10)
@@ -973,7 +986,7 @@ XChange = 120.0
 YChange = 0.0
 detecOffsetX = -20.0
 
-[node name="SlideG19" parent="SlideGround" unique_id=531239012 instance=ExtResource("4_xgxfi")]
+[node name="SlideG19" parent="Pausable/SlideGround" unique_id=531239012 instance=ExtResource("4_xgxfi")]
 position = Vector2(6616.0005, -132)
 rotation = -6.2831855
 scale = Vector2(2.88, 10)
@@ -981,7 +994,7 @@ XChange = -120.0
 YChange = 0.0
 detecOffsetX = 170.0
 
-[node name="SlideG7" parent="SlideGround" unique_id=1530069241 instance=ExtResource("4_xgxfi")]
+[node name="SlideG7" parent="Pausable/SlideGround" unique_id=1530069241 instance=ExtResource("4_xgxfi")]
 position = Vector2(3325, 30.000029)
 rotation = -6.2831855
 scale = Vector2(2, 10)
@@ -992,7 +1005,7 @@ detecOffsetX = -20.0
 ReturnToStart = true
 WaitTime = 1.0
 
-[node name="SlideG8" parent="SlideGround" unique_id=193830570 instance=ExtResource("4_xgxfi")]
+[node name="SlideG8" parent="Pausable/SlideGround" unique_id=193830570 instance=ExtResource("4_xgxfi")]
 position = Vector2(3916, -448.99997)
 rotation = -6.2831855
 scale = Vector2(4.84304, 20.017529)
@@ -1000,7 +1013,7 @@ XChange = 0.0
 YChange = 0.0
 exploadable = true
 
-[node name="SlideG9" parent="SlideGround" unique_id=1927732115 instance=ExtResource("4_xgxfi")]
+[node name="SlideG9" parent="Pausable/SlideGround" unique_id=1927732115 instance=ExtResource("4_xgxfi")]
 position = Vector2(3913.9998, -449.00003)
 rotation = -6.2831855
 scale = Vector2(4.84304, 20.017529)
@@ -1011,7 +1024,7 @@ detecOffsetX = 65.0
 detecOffsetY = 35.0
 HiddenAtStart = true
 
-[node name="SlideG23" parent="SlideGround" unique_id=1008324762 instance=ExtResource("4_xgxfi")]
+[node name="SlideG23" parent="Pausable/SlideGround" unique_id=1008324762 instance=ExtResource("4_xgxfi")]
 position = Vector2(7696, -387.00003)
 rotation = -3.1415927
 scale = Vector2(30, 20)
@@ -1021,7 +1034,7 @@ timeS = 8.8
 deathzoneU = true
 HiddenAtStart = true
 
-[node name="SlideG6" parent="SlideGround" unique_id=851739664 instance=ExtResource("4_xgxfi")]
+[node name="SlideG6" parent="Pausable/SlideGround" unique_id=851739664 instance=ExtResource("4_xgxfi")]
 position = Vector2(2716, -214)
 rotation = -9.424778
 scale = Vector2(2, 1)
@@ -1034,70 +1047,143 @@ WaitTime = 2.0
 RepeatTimes = 10
 deathzoneU = true
 
-[node name="PlayerStuff" type="Node" parent="." unique_id=1137760068]
+[node name="PlayerStuff" type="Node" parent="Pausable" unique_id=1137760068]
 
-[node name="BombDispenser" parent="PlayerStuff" unique_id=387571450 instance=ExtResource("9_afv7b")]
+[node name="BombDispenser" parent="Pausable/PlayerStuff" unique_id=387571450 instance=ExtResource("9_afv7b")]
 position = Vector2(1824, 212)
 
-[node name="BombDispenser2" parent="PlayerStuff" unique_id=1422811771 instance=ExtResource("9_afv7b")]
+[node name="BombDispenser2" parent="Pausable/PlayerStuff" unique_id=1422811771 instance=ExtResource("9_afv7b")]
 position = Vector2(3641, -161)
 
-[node name="BombDispenser3" parent="PlayerStuff" unique_id=594643371 instance=ExtResource("9_afv7b")]
+[node name="BombDispenser3" parent="Pausable/PlayerStuff" unique_id=594643371 instance=ExtResource("9_afv7b")]
 position = Vector2(7537, 1782)
 rotation = 1.5707964
 
-[node name="BombDispenser5" parent="PlayerStuff" unique_id=444928757 instance=ExtResource("9_afv7b")]
+[node name="BombDispenser5" parent="Pausable/PlayerStuff" unique_id=444928757 instance=ExtResource("9_afv7b")]
 position = Vector2(7673, 2013)
 
-[node name="BombDispenser4" parent="PlayerStuff" unique_id=1057732378 instance=ExtResource("9_afv7b")]
+[node name="BombDispenser4" parent="Pausable/PlayerStuff" unique_id=1057732378 instance=ExtResource("9_afv7b")]
 position = Vector2(7802, 1783)
 rotation = -1.5707964
 
-[node name="Player" parent="PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
+[node name="Player" parent="Pausable/PlayerStuff" unique_id=1413816207 instance=ExtResource("4_cyadu")]
 position = Vector2(36, 229)
 
-[node name="RespawnPoint" parent="PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint" parent="Pausable/PlayerStuff" unique_id=2131689707 instance=ExtResource("7_rb0md")]
 position = Vector2(600, 212)
 takeBomb = true
 
-[node name="RespawnPoint2" parent="PlayerStuff" unique_id=1552894197 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint2" parent="Pausable/PlayerStuff" unique_id=1552894197 instance=ExtResource("7_rb0md")]
 position = Vector2(1179, 212)
 takeBomb = true
 
-[node name="RespawnPoint3" parent="PlayerStuff" unique_id=2093652302 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint3" parent="Pausable/PlayerStuff" unique_id=2093652302 instance=ExtResource("7_rb0md")]
 position = Vector2(1760, 212)
 HardRespawn = false
 
-[node name="RespawnPoint4" parent="PlayerStuff" unique_id=748254061 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint4" parent="Pausable/PlayerStuff" unique_id=748254061 instance=ExtResource("7_rb0md")]
 position = Vector2(2339, 213)
 
-[node name="RespawnPoint5" parent="PlayerStuff" unique_id=1289991772 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint5" parent="Pausable/PlayerStuff" unique_id=1289991772 instance=ExtResource("7_rb0md")]
 position = Vector2(4019, -160)
 
-[node name="RespawnPoint6" parent="PlayerStuff" unique_id=755493768 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint6" parent="Pausable/PlayerStuff" unique_id=755493768 instance=ExtResource("7_rb0md")]
 position = Vector2(6773, -324)
 HardRespawn = false
 
-[node name="RespawnPoint9" parent="PlayerStuff" unique_id=1650459873 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint9" parent="Pausable/PlayerStuff" unique_id=1650459873 instance=ExtResource("7_rb0md")]
 position = Vector2(7370, 274)
 
-[node name="RespawnPoint8" parent="PlayerStuff" unique_id=652416332 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint8" parent="Pausable/PlayerStuff" unique_id=652416332 instance=ExtResource("7_rb0md")]
 position = Vector2(6632, 273)
 
-[node name="RespawnPoint7" parent="PlayerStuff" unique_id=592931750 instance=ExtResource("7_rb0md")]
+[node name="RespawnPoint7" parent="Pausable/PlayerStuff" unique_id=592931750 instance=ExtResource("7_rb0md")]
 visible = false
 position = Vector2(6562, -324)
 HardRespawn = false
 
-[node name="CameraMain" parent="." unique_id=1699442580 instance=ExtResource("7_5f3p6")]
+[node name="CameraMain" parent="Pausable" unique_id=1699442580 instance=ExtResource("7_5f3p6")]
 position = Vector2(576, 0)
 
-[node name="CrankUI" parent="." unique_id=1043241683 instance=ExtResource("5_cyadu")]
+[node name="CrankUI" parent="Pausable" unique_id=1043241683 instance=ExtResource("5_cyadu")]
 visible = false
 offset = Vector2(288, 162)
 transform = Transform2D(1, 0, 0, 1, 288, 162)
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1985907547]
+[node name="UI" type="CanvasLayer" parent="Pausable" unique_id=1985907547]
 
-[node name="DeathCount" parent="UI" unique_id=478436201 instance=ExtResource("13_7r2dd")]
+[node name="DeathCount" parent="Pausable/UI" unique_id=478436201 instance=ExtResource("13_7r2dd")]
 position = Vector2(504, 25)
+
+[node name="pauseMenu" type="CanvasLayer" parent="." unique_id=437451849]
+process_mode = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="pauseMenu" unique_id=2120333663]
+modulate = Color(1, 1, 1, 0.47843137)
+self_modulate = Color(0.45, 0.45, 0.45, 0.8352941)
+position = Vector2(384, -327.5)
+scale = Vector2(10.5625, 18.71875)
+texture = ExtResource("14_tjl6l")
+
+[node name="MusicS" type="HSlider" parent="pauseMenu" unique_id=777304660]
+offset_left = 253.0
+offset_top = -344.0
+offset_right = 397.0
+offset_bottom = -328.0
+tooltip_text = "MUSIC LEVEL"
+
+[node name="SFXS" type="HSlider" parent="pauseMenu" unique_id=2100803192]
+offset_left = 253.0
+offset_top = -372.0
+offset_right = 397.0
+offset_bottom = -356.0
+tooltip_text = "This one works on Placebo effect"
+
+[node name="TextBox" parent="pauseMenu" unique_id=1801344308 instance=ExtResource("4_jv26f")]
+offset_left = 401.0
+offset_top = -344.0
+offset_right = 509.0
+offset_bottom = -302.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "MUSIC SOUND LEVEL"
+ShowOnEnter = false
+
+[node name="TextBox2" parent="pauseMenu" unique_id=792399269 instance=ExtResource("4_jv26f")]
+offset_left = 401.0
+offset_top = -370.0
+offset_right = 509.0
+offset_bottom = -328.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "SFX SOUND LEVEL"
+ShowOnEnter = false
+
+[node name="TextBox3" parent="pauseMenu" unique_id=1393133478 instance=ExtResource("4_jv26f")]
+offset_left = 292.0
+offset_top = -302.0
+offset_right = 459.0
+offset_bottom = -260.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+text = "ASSIST MODE reveals some trap locations"
+ShowOnEnter = false
+
+[node name="AssistCheck" type="CheckButton" parent="pauseMenu" unique_id=1385839315]
+offset_left = 250.0
+offset_top = -310.0
+offset_right = 294.0
+offset_bottom = -279.0
+tooltip_text = "Totally not my debug mode"
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_3628d")
+
+[node name="Returner" type="Button" parent="pauseMenu" unique_id=1776417109]
+offset_left = 260.0
+offset_top = -265.0
+offset_right = 329.0
+offset_bottom = -235.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_3628d")
+theme_override_font_sizes/font_size = 27
+text = "RETURN"
+
+[connection signal="pressed" from="pauseMenu/AssistCheck" to="." method="_on_assist_check_pressed"]
+[connection signal="pressed" from="pauseMenu/Returner" to="." method="_on_returner_pressed"]

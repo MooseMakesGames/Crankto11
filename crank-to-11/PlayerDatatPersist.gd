@@ -10,7 +10,7 @@ signal limitreset()
 signal died()
 signal boomb(intensity:int, time:float)
 
-var MusicVolume:float = 20.0
+var MusicVolume:float = 18.0
 var SFXVolume = 100
 var LastCheckpoint: Vector2 = Vector2(44,228)
 var Dead: bool = false
